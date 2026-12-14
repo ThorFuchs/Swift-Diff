@@ -68,6 +68,20 @@ heuristic (`DiffOptions(indentHeuristic: false)` turns it off).
 `DiffOptions(ignoredWhitespace:)` ignores white space like Git's `-w`, `-b`,
 `--ignore-space-at-eol` and `--ignore-cr-at-eol`.
 
+### Changed words
+
+`inlineDiffs()` tells which words changed within replaced lines, as UTF-16
+ranges for highlighting:
+
+```swift
+let diff = TextDiff(old: "let total = price * 2\n", new: "let total = price * count\n")
+let inline = diff.inlineDiffs()[0]
+inline.deletedRanges     // [{20, 1}]: "2"
+inline.insertedRanges    // [{20, 5}]: "count"
+```
+
+`inlineDiffs(granularity: .characters)` compares characters instead.
+
 ## Patches
 
 `unifiedDiff(oldName:newName:)` writes a diff in the unified format, as

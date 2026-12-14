@@ -31,6 +31,13 @@ both with Git's output for a set of fixtures.
 space count as equal, with the same choices as Git, from
 ``IgnoredWhitespace/carriageReturnAtEndOfLine`` to ``IgnoredWhitespace/all``.
 
+### Inline differences
+
+``TextDiff/inlineDiffs(granularity:)`` compares the words or characters of
+replaced lines and returns ``InlineDiff`` values with the UTF-16 ranges that
+changed, so an editor can highlight them within the changed lines. The
+``InlineGranularity`` chooses between words and characters.
+
 ### Patches
 
 ``TextDiff/unifiedDiff(oldName:newName:includesFunctionNames:)`` writes a
@@ -71,6 +78,11 @@ line endings and a missing final newline.
 - ``IgnoredWhitespace``
 - ``DiffHunk``
 - ``LineChange``
+
+### Inline differences
+
+- ``InlineDiff``
+- ``InlineGranularity``
 
 ### Patches
 

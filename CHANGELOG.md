@@ -18,6 +18,11 @@
   keeping the text's own context lines. `swift-diff` gains `-w`, `-b`,
   `--ignore-space-at-eol`, `--ignore-cr-at-eol` and, for `apply`,
   `--ignore-whitespace`.
+- **Inline differences.** `TextDiff.inlineDiffs(granularity:)` finds the
+  words (`.words`, the default) or characters (`.characters`) that changed
+  within replaced lines and returns `InlineDiff` values with UTF-16
+  `NSRange`s in the old and new text, ready for highlighting. Changed words
+  separated only by spaces join into one range.
 - **Context lines from the new text.** Unified diffs take context lines from
   the new text, as Git does. Without ignored white space nothing changes,
   since the lines are equal.
