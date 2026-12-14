@@ -7,7 +7,11 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "SwiftDiff", targets: ["SwiftDiff"]),
+        .library(name: "SwiftDiffHighlight", targets: ["SwiftDiffHighlight"]),
         .executable(name: "swift-diff", targets: ["SwiftDiffTool"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
     ],
     targets: [
         .target(
@@ -17,12 +21,36 @@ let package = Package(
                 .enableUpcomingFeature("InternalImportsByDefault"),
             ]
         ),
-        .executableTarget(
-            name: "SwiftDiffTool",
-            dependencies: ["SwiftDiff"],
+        .target(
+            name: "SwiftDiffHighlight",
+            dependencies: [
+                "SwiftDiff",
+                .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+                .product(name: "SwiftHighlightHTML", package: "Swift-Highlight"),
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ExistentialAny"),
                 .enableUpcomingFeature("InternalImportsByDefault"),
+            ]
+        ),
+        .executableTarget(
+            name: "SwiftDiffTool",
+            dependencies: [
+                "SwiftDiff",
+                "SwiftDiffHighlight",
+                .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+            ]
+        ),
+        .testTarget(
+            name: "SwiftDiffHighlightTests",
+            dependencies: [
+                "SwiftDiff",
+                "SwiftDiffHighlight",
+                .product(name: "SwiftHighlight", package: "Swift-Highlight"),
             ]
         ),
         .testTarget(

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import SwiftDiff
+import SwiftDiffHighlight
+import SwiftHighlight
 #if canImport(Glibc)
 import Glibc
 #elseif canImport(Musl)
@@ -35,6 +37,10 @@ struct SwiftDiffTool {
                                   Ignore changes in the amount of white space.
           --ignore-space-at-eol   Ignore white space at line ends.
           --ignore-cr-at-eol      Ignore carriage returns at line ends.
+          --html                  Print an HTML page with syntax highlighting.
+          --side-by-side          With --html, show old and new side by side.
+          --language <name>       With --html, the language (default: from the
+                                  file extension).
 
         apply: apply a patch from <patch> or standard input to the files it
         names. Nothing changes unless every hunk of every file applies.
@@ -96,6 +102,9 @@ struct SwiftDiffTool {
     static func compare(_ arguments: [String]) throws -> Int32 {
         var options = DiffOptions()
         var includesFunctionNames = true
+        var html = false
+        var layout = DiffLayout.unified
+        var language: String?
         var paths: [String] = []
         var reader = ArgumentReader(arguments)
         while let argument = reader.next() {
@@ -130,9 +139,17 @@ struct SwiftDiffTool {
                 options.ignoredWhitespace = .carriageReturnAtEndOfLine
             case "-U", "--unified":
                 options.contextLines = try reader.number(for: argument)
+            case "--html":
+                html = true
+            case "--side-by-side":
+                layout = .sideBySide
+            case "--language":
+                language = try reader.value(for: argument)
             default:
                 if let value = reader.attachedValue(argument, short: "-U", long: "--unified") {
                     options.contextLines = try ArgumentReader.number(value, for: "-U")
+                } else if let value = reader.attachedValue(argument, short: nil, long: "--language") {
+                    language = value
                 } else if argument.hasPrefix("-") && argument != "-" {
                     throw ToolError.usage("unknown option \(argument)")
                 } else {
@@ -147,6 +164,17 @@ struct SwiftDiffTool {
         let new = try read(paths[1])
         let oldName = "a/" + paths[0]
         let newName = "b/" + paths[1]
+        if html {
+            if old.contains(0) || new.contains(0) {
+                throw ToolError.failure("can't show binary files as HTML")
+            }
+            let diff = TextDiff(old: try text(old, path: paths[0]), new: try text(new, path: paths[1]), options: options)
+            let name = language ?? languageName(for: paths[1]) ?? languageName(for: paths[0])
+            let highlighted = HighlightedDiff(diff: diff, language: name)
+            let title = paths[0] == paths[1] ? paths[0] : "\(paths[0]) → \(paths[1])"
+            write(try HTMLDiffRenderer().document(highlighted, layout: layout, title: title))
+            return diff.isEmpty ? 0 : 1
+        }
         if old == new { return 0 }
         if old.contains(0) || new.contains(0) {
             print("Binary files \(oldName) and \(newName) differ")
@@ -156,6 +184,13 @@ struct SwiftDiffTool {
         if diff.isEmpty { return 0 }
         write(diff.unifiedDiff(oldName: oldName, newName: newName, includesFunctionNames: includesFunctionNames))
         return 1
+    }
+
+    /// The highlighter's language for a file's extension, if it knows one.
+    static func languageName(for path: String) -> String? {
+        let fileExtension = URL(fileURLWithPath: path).pathExtension
+        guard !fileExtension.isEmpty else { return nil }
+        return Highlighter.shared.canonicalLanguageName(for: fileExtension)
     }
 
     // MARK: Merge

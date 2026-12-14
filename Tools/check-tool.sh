@@ -45,6 +45,28 @@ for directory in Tests/SwiftDiffTests/Fixtures/*/; do
         [ ! -e "$work/tree/old" ] || fail "$name -U$context: old file left after the rename"
     done
 done
+# HTML output: one row per deleted and inserted line of Git's diff.
+for directory in Tests/SwiftDiffTests/Fixtures/*/; do
+    name=$(basename "$directory")
+    patch="$directory/unified.diff"
+    if [ -s "$patch" ]; then expected_status=1; else expected_status=0; fi
+    # Skip the --- and +++ lines, then count changed lines.
+    deleted=$(sed -n '/^--- /,$p' "$patch" | tail -n +3 | grep -c '^-' || true)
+    inserted=$(sed -n '/^--- /,$p' "$patch" | tail -n +3 | grep -c '^+' || true)
+    status=0
+    (cd "$directory" && "$tool" --html --no-indent-heuristic old new) > "$work/page.html" || status=$?
+    [ "$status" -eq "$expected_status" ] || fail "$name --html: exit status $status"
+    head -n 1 "$work/page.html" | grep -q '^<!DOCTYPE html>$' || fail "$name --html: no doctype"
+    tail -n 1 "$work/page.html" | grep -q '^</html>$' || fail "$name --html: no end tag"
+    rows=$(grep -o '<tr class="diff-deleted">' "$work/page.html" | wc -l)
+    [ "$rows" -eq "$deleted" ] || fail "$name --html: $rows deleted rows, Git $deleted"
+    rows=$(grep -o '<tr class="diff-inserted">' "$work/page.html" | wc -l)
+    [ "$rows" -eq "$inserted" ] || fail "$name --html: $rows inserted rows, Git $inserted"
+    status=0
+    (cd "$directory" && "$tool" --html --side-by-side --no-indent-heuristic old new) > "$work/page.html" || status=$?
+    [ "$status" -eq "$expected_status" ] || fail "$name --html --side-by-side: exit status $status"
+    grep -q '<table class="diff-table diff-side-by-side">' "$work/page.html" || fail "$name --side-by-side: no table"
+done
 for directory in Tests/SwiftDiffTests/WhitespaceFixtures/*/; do
     name=$(basename "$directory")
     for check in "ignore-all-space.diff:-w" "ignore-space-change.diff:-b" "ignore-space-at-eol.diff:--ignore-space-at-eol" "ignore-cr-at-eol.diff:--ignore-cr-at-eol"; do

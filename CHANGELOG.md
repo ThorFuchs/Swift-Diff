@@ -23,6 +23,18 @@
   within replaced lines and returns `InlineDiff` values with UTF-16
   `NSRange`s in the old and new text, ready for highlighting. Changed words
   separated only by spaces join into one range.
+- **Highlighted diffs.** The new `SwiftDiffHighlight` product highlights
+  both texts with Swift-Highlight (1.6.0 or later) and maps tokens and
+  changed words onto rows: `HighlightedDiff.rows(layout:)` returns
+  `DiffRow` values for a `.unified` or `.sideBySide` layout, each with
+  `DiffRowLine` values that carry the line's text, tokens, changed ranges
+  and `CodeRole` (`.deletion` or `.addition`).
+- **HTML diffs.** `HTMLDiffRenderer` renders a highlighted diff as a
+  unified or side-by-side `<table>`, or as a complete page, with the same
+  escaping and classes as `HTMLHighlightRenderer`.
+  `HTMLDiffRenderer.stylesheet(palette:)` writes matching CSS for a
+  `CodePalette` or an `AdaptiveCodePalette`. `swift-diff` gains `--html`,
+  `--side-by-side` and `--language`.
 - **Context lines from the new text.** Unified diffs take context lines from
   the new text, as Git does. Without ignored white space nothing changes,
   since the lines are equal.
