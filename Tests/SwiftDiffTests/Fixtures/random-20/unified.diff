@@ -1,0 +1,11 @@
+diff --git a/old b/new
+index dddcf31..a32525e 100644
+--- a/old
++++ b/new
+@@ -1,5 +1,2 @@
+-    init() {}
+-import Foundation
+ 
+-    }
+-    let name: String
++    init() {}

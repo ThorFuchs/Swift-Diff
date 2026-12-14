@@ -1,0 +1,32 @@
+diff --git a/old b/new
+index bd3e004..8104bb1 100644
+--- a/old
++++ b/new
+@@ -1,6 +1,5 @@
+     }
+     @MainActor
+-    init() {}
+     @MainActor
+         print(value)
+     init() {}
+@@ -27,6 +26,7 @@ extension Item: Sendable {}
+     var count = 0
+ extension Item: Sendable {}
+     }
++#endif
+     @MainActor
+     let name: String
+     func load() {
+@@ -34,12 +34,10 @@ extension Item: Sendable {}
+ }
+         try await save()
+     var count = 0
+-#endif
+         print(value)
+     }
+     }
+ #if DEBUG
+-        print(value)
+ import Foundation
+         count += 1
+     func load() {

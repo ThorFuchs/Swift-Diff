@@ -4,9 +4,10 @@ Compare texts in Swift and show the differences. Built for
 [CodeDocs](https://github.com/ThorFuchs/CodeDocs), usable by any app on
 macOS, iOS and Linux.
 
-> **Status:** early. Line diffs work and match `git diff --histogram`; the
-> unified format, patches, three-way merges, highlighted diffs and editor
-> views follow the [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
+> **Status:** early. Line diffs match `git diff --histogram`, patches in the
+> unified format can be written, read and applied, and the `swift-diff` tool
+> compares files and applies patches. Three-way merges, highlighted diffs and
+> editor views follow the [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
 
 Swift-Diff works in UTF-16 offsets and `NSRange`s, like
 [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) and
@@ -22,8 +23,8 @@ highlighted text and editor selections without conversion.
 | `SwiftDiffHighlight` | Diffs highlighted by Swift-Highlight, HTML output | macOS 15, iOS 18, Linux |
 | `SwiftDiffEditor` | Side-by-side and inline diff views, change bars in the editor gutter | macOS 27, iOS 27 |
 
-Only `SwiftDiff` exists so far; each product arrives in the phase that fills
-it.
+`SwiftDiff` and `swift-diff` exist so far; each product arrives in the phase
+that fills it.
 
 ## Usage
 
@@ -50,12 +51,59 @@ on rare lines and gives diffs that are easier to read. `DiffOptions(algorithm:
 does. Lines compare by their exact bytes and line endings, like Git, and
 changes are placed where Git places them.
 
+## Patches
+
+`unifiedDiff(oldName:newName:)` writes a diff in the unified format, as
+`git diff` prints it, with the enclosing function in each hunk header:
+
+```swift
+let diff = TextDiff(old: "a\nb\n", new: "a\nc\n")
+print(diff.unifiedDiff(oldName: "a/notes.txt", newName: "b/notes.txt"))
+// --- a/notes.txt
+// +++ b/notes.txt
+// @@ -1,2 +1,2 @@
+//  a
+// -b
+// +c
+```
+
+`Patch(parsing:)` reads the output of `git diff`, `git format-patch` and
+`diff -u`, including renames, created and deleted files and quoted names.
+Each `FilePatch` applies to its file's text:
+
+```swift
+let patch = try Patch(parsing: patchText)
+let result = try patch.files[0].apply(to: oldText, options: PatchOptions(fuzz: 2))
+result.text                       // the patched text
+result.placements                 // where each hunk applied: offset and fuzz
+```
+
+A hunk applies where its old lines appear; when the text has moved, it
+moves to the nearest match. `PatchOptions(fuzz:)` lets hunks ignore context
+lines at their ends, as GNU `patch` does; the default, 0, is as strict as
+`git apply`.
+
+## Command-line tool
+
+```sh
+swift run swift-diff old.txt new.txt          # unified diff; exit status 1 when the files differ
+swift run swift-diff --myers -U 1 old.txt new.txt
+swift run swift-diff apply changes.patch      # apply to the files it names, like git apply
+swift run swift-diff apply --check --fuzz 2 -p 1 --directory repo < changes.patch
+```
+
+`swift-diff apply` changes nothing unless every hunk of every file applies.
+It creates, deletes and renames files; file modes and binary patches aren't
+supported yet. `swift-diff --help` lists all options.
+
 ## Testing against Git
 
 `Tests/SwiftDiffTests/Fixtures` holds pairs of texts with Git's output for
 them. `Tools/generate-fixtures.py` regenerates that output; the tests check
-that Histogram diffs mark exactly the lines Git marks and that Myers diffs
-are as small as Git's minimal diffs.
+that Histogram diffs mark exactly the lines Git marks, that Myers diffs are
+as small as Git's minimal diffs, that unified diffs are byte for byte what
+Git prints, and that Git's patches read back unchanged and apply.
+`Tools/check-tool.sh` runs the same checks with the `swift-diff` tool.
 
 ## Requirements
 
@@ -66,6 +114,7 @@ Swift 6.4 tools and the Swift 6 language mode. macOS 15, iOS 18 or Linux.
 ```sh
 swift build
 swift test
+sh Tools/check-tool.sh   # the swift-diff tool against Git's output
 sh Tools/build-docc.sh   # documentation, fails on undocumented public API
 ```
 

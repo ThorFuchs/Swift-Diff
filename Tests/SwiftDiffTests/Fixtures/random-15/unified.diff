@@ -1,0 +1,21 @@
+diff --git a/old b/new
+index 9874bd2..e3d70d2 100644
+--- a/old
++++ b/new
+@@ -1,12 +1,11 @@
+         try await save()
++        try await save()
+     case one, two
+         guard let value else { return }
+         count += 1
+-struct Item {
+         return nil
+-        try await save()
+-    }
+-        guard let value else { return }
++
+ // MARK: - Helpers
+     @MainActor
+-#endif
++    }
++        guard let value else { return }

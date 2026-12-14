@@ -1,0 +1,24 @@
+diff --git a/old b/new
+index 094f9e4..b924837 100644
+--- a/old
++++ b/new
+@@ -9,9 +9,6 @@ enum Kind {
+     init() {}
+         guard let value else { return }
+     init() {}
+-struct Item {
+-        guard let value else { return }
+-
+     case one, two
+     init() {}
+         return nil
+@@ -34,6 +31,9 @@ extension Item: Sendable {}
+     case one, two
+ extension Item: Sendable {}
+         try await save()
++struct Item {
++        guard let value else { return }
++
+ // MARK: - Helpers
+     init() {}
+ enum Kind {

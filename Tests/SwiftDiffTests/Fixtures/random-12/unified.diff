@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index 749f163..ff34d07 100644
+--- a/old
++++ b/new
+@@ -4,6 +4,7 @@
+     case one, two
+ import Foundation
+ enum Kind {
++        try await save()
+     case one, two
+     init() {}
+ #if DEBUG

@@ -1,0 +1,25 @@
+diff --git a/old b/new
+index c48a271..b45154f 100644
+--- a/old
++++ b/new
+@@ -6,7 +6,7 @@ enum Kind {
+ import Foundation
+ #endif
+         count += 1
+-    func load() {
++    var count = 0
+ #if DEBUG
+ extension Item: Sendable {}
+ extension Item: Sendable {}
+@@ -27,10 +27,9 @@ enum Kind {
+     func load() {
+         return nil
+ enum Kind {
+-        try await save()
++        return nil
+         return nil
+         return nil
+         return nil
+     @MainActor
+ 
+-

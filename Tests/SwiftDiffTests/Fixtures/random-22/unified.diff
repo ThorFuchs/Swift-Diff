@@ -1,0 +1,32 @@
+diff --git a/old b/new
+index c0316fd..7ee3c47 100644
+--- a/old
++++ b/new
+@@ -18,18 +18,19 @@ extension Item: Sendable {}
+ }
+ extension Item: Sendable {}
+ #endif
+-    @MainActor
+     }
+         print(value)
+     case one, two
+     @MainActor
++    }
+ #endif
+ enum Kind {
+     init() {}
++    func load() {
+         try await save()
+ import Foundation
+-        return nil
+ struct Item {
++        count += 1
+         return nil
+ import Foundation
+     }
+@@ -43,5 +44,3 @@ import Foundation
+ }
+ enum Kind {
+ extension Item: Sendable {}
+-    }
+-struct Item {

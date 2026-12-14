@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index 273e811..d980aed 100644
+--- a/old
++++ b/new
+@@ -23,6 +23,7 @@ import Foundation
+ #if DEBUG
+ }
+         print(value)
++enum Kind {
+     @MainActor
+         try await save()
+     init() {}
