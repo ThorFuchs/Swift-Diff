@@ -26,6 +26,19 @@ highlighted text and editor selections without conversion.
 `SwiftDiff` and `swift-diff` exist so far; each product arrives in the phase
 that fills it.
 
+## Installation
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/ThorFuchs/Swift-Diff.git", from: "0.1.0")
+],
+targets: [
+    .target(name: "YourTarget", dependencies: [
+        .product(name: "SwiftDiff", package: "Swift-Diff"),
+    ])
+]
+```
+
 ## Usage
 
 ```swift
