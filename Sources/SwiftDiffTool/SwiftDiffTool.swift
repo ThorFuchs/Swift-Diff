@@ -12,7 +12,7 @@ import Darwin
 /// `swift-diff`: compares files and applies patches.
 @main
 struct SwiftDiffTool {
-    static let version = "0.1.0"
+    static let version = "0.2.0"
 
     static let usage = """
         OVERVIEW: Compares text files and applies patches.
