@@ -22,11 +22,11 @@ lines. ``Patch`` writes, reads and applies diffs in the unified format, and
 ``DiffOptions`` chooses the ``DiffAlgorithm`` and the number of context
 lines.
 
-The changed lines are the ones Git marks for
-`git diff --histogram --no-indent-heuristic`: the package's tests compare
-them with Git's output for a set of fixtures. Git's indentation heuristic,
-which can move a change to a different but equivalent place, isn't applied
-yet.
+The changed lines are the ones Git marks for `git diff --histogram`,
+including Git's indentation heuristic, which places ambiguous changes where
+their edges fit the code's indentation; ``DiffOptions/indentHeuristic``
+turns it off, like `--no-indent-heuristic`. The package's tests compare
+both with Git's output for a set of fixtures.
 
 ### Patches
 

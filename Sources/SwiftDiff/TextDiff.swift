@@ -24,15 +24,27 @@ public struct DiffOptions: Sendable, Hashable {
     /// unchanged lines share a hunk.
     public var contextLines: Int
 
+    /// Whether changes that could sit in several places go where their
+    /// edges best fit the indentation, as with Git's default
+    /// `--indent-heuristic`. The default is `true`; `false` matches
+    /// `--no-indent-heuristic`.
+    ///
+    /// A block of code added after a similar block, for example, then starts
+    /// at its first line rather than inside the block before it.
+    public var indentHeuristic: Bool
+
     /// Creates options.
     ///
     /// - Parameters:
     ///   - algorithm: The algorithm that finds the changed lines.
     ///   - contextLines: The number of unchanged lines around each change;
     ///     negative values count as 0.
-    public init(algorithm: DiffAlgorithm = .histogram, contextLines: Int = 3) {
+    ///   - indentHeuristic: Whether ambiguous changes are placed by
+    ///     indentation, like Git's default.
+    public init(algorithm: DiffAlgorithm = .histogram, contextLines: Int = 3, indentHeuristic: Bool = true) {
         self.algorithm = algorithm
         self.contextLines = max(0, contextLines)
+        self.indentHeuristic = indentHeuristic
     }
 }
 
@@ -48,7 +60,9 @@ public struct DiffOptions: Sendable, Hashable {
 /// Lines compare by their exact text and terminator, like Git: a line that
 /// gains or loses its final newline, or changes from LF to CRLF, is a
 /// changed line. Changed lines are placed where Git places them, so the
-/// result matches `git diff --histogram --no-indent-heuristic`.
+/// result matches `git diff --histogram`, or with
+/// ``DiffOptions/indentHeuristic`` off, `git diff --histogram
+/// --no-indent-heuristic`.
 public struct TextDiff: Sendable, Hashable {
     /// The old text.
     public let old: DiffText
@@ -98,7 +112,11 @@ public struct TextDiff: Sendable, Hashable {
         case .myers:
             MyersDiff.run(table.old, table.new, 0, table.old.count, 0, table.new.count, &oldChanged, &newChanged)
         }
-        ChangeCompaction.compact(old: table.old, new: table.new, oldChanged: &oldChanged, newChanged: &newChanged)
+        ChangeCompaction.compact(
+            old: table.old, new: table.new, oldChanged: &oldChanged, newChanged: &newChanged,
+            oldIndents: options.indentHeuristic ? old.lines.indices.map { ChangeCompaction.indent(of: old.fullLine($0)) } : nil,
+            newIndents: options.indentHeuristic ? new.lines.indices.map { ChangeCompaction.indent(of: new.fullLine($0)) } : nil
+        )
         changedOldLines = IndexSet(oldChanged.indices.filter { oldChanged[$0] })
         changedNewLines = IndexSet(newChanged.indices.filter { newChanged[$0] })
         hunks = DiffHunk.build(oldChanged: oldChanged, newChanged: newChanged, contextLines: options.contextLines)

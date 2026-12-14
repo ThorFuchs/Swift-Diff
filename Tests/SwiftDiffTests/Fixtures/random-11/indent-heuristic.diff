@@ -1,0 +1,14 @@
+diff --git a/old b/new
+index bdb1419..55ea5ec 100644
+--- a/old
++++ b/new
+@@ -2 +1,0 @@ extension Item: Sendable {}
+-#if DEBUG
+@@ -5 +3,0 @@ extension Item: Sendable {}
+-    var count = 0
+@@ -8 +6 @@ extension Item: Sendable {}
+-    let name: String
++    func load() {
+@@ -19 +17 @@ import Foundation
+-
++struct Item {

@@ -19,13 +19,15 @@ count=0
 for directory in Tests/SwiftDiffTests/Fixtures/*/; do
     name=$(basename "$directory")
     count=$((count + 1))
-    for pair in "unified.diff:3" "histogram.diff:0"; do
-        file=${pair%%:*}
-        context=${pair##*:}
+    for check in "unified.diff:3:--no-indent-heuristic" "histogram.diff:0:--no-indent-heuristic" "indent-heuristic.diff:0:--indent-heuristic"; do
+        file=${check%%:*}
+        rest=${check#*:}
+        context=${rest%%:*}
+        heuristic=${rest#*:}
         # Git's output from the --- line on, without diff --git and index.
         sed -n '/^--- /,$p' "$directory/$file" > "$work/expected"
         status=0
-        (cd "$directory" && "$tool" -U "$context" old new) > "$work/actual" || status=$?
+        (cd "$directory" && "$tool" "$heuristic" -U "$context" old new) > "$work/actual" || status=$?
         if [ -s "$directory/$file" ]; then expected_status=1; else expected_status=0; fi
         [ "$status" -eq "$expected_status" ] || fail "$name -U$context: exit status $status"
         cmp -s "$work/expected" "$work/actual" || fail "$name -U$context: output differs from Git"

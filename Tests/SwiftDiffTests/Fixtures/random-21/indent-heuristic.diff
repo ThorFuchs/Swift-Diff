@@ -1,0 +1,23 @@
+diff --git a/old b/new
+index a06c803..426a016 100644
+--- a/old
++++ b/new
+@@ -3,0 +4,4 @@
++#if DEBUG
++    func load() {
++#if DEBUG
++extension Item: Sendable {}
+@@ -8,0 +13 @@
++    }
+@@ -14 +19 @@
+-enum Kind {
++        try await save()
+@@ -17,0 +23 @@ enum Kind {
++    let name: String
+@@ -24 +30 @@ enum Kind {
+-    }
++// MARK: - Helpers
+@@ -28,3 +33,0 @@ enum Kind {
+-#if DEBUG
+-    func load() {
+-#if DEBUG

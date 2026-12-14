@@ -18,6 +18,7 @@ struct GitFixtureTests {
         var new: String
         var histogram: (old: IndexSet, new: IndexSet)
         var minimal: (old: IndexSet, new: IndexSet)
+        var indentHeuristic: (old: IndexSet, new: IndexSet)
     }
 
     static func fixtures() throws -> [Fixture] {
@@ -35,7 +36,8 @@ struct GitFixtureTests {
                 old: try read("old"),
                 new: try read("new"),
                 histogram: changedLines(inGitDiff: try read("histogram.diff")),
-                minimal: changedLines(inGitDiff: try read("minimal.diff"))
+                minimal: changedLines(inGitDiff: try read("minimal.diff")),
+                indentHeuristic: changedLines(inGitDiff: try read("indent-heuristic.diff"))
             )
         }
     }
@@ -68,10 +70,25 @@ struct GitFixtureTests {
     @Test("Histogram diffs mark the lines Git marks")
     func histogramMatchesGit() throws {
         for fixture in try Self.fixtures() {
-            let diff = TextDiff(old: fixture.old, new: fixture.new, options: DiffOptions(algorithm: .histogram, contextLines: 0))
+            let diff = TextDiff(old: fixture.old, new: fixture.new, options: DiffOptions(algorithm: .histogram, contextLines: 0, indentHeuristic: false))
             #expect(diff.changedOldLines == fixture.histogram.old, "\(fixture.name): deleted lines")
             #expect(diff.changedNewLines == fixture.histogram.new, "\(fixture.name): inserted lines")
         }
+    }
+
+    @Test("With the indentation heuristic, diffs mark the lines plain git diff marks")
+    func indentHeuristicMatchesGit() throws {
+        var differences = 0
+        for fixture in try Self.fixtures() {
+            let diff = TextDiff(old: fixture.old, new: fixture.new)
+            #expect(diff.changedOldLines == fixture.indentHeuristic.old, "\(fixture.name): deleted lines")
+            #expect(diff.changedNewLines == fixture.indentHeuristic.new, "\(fixture.name): inserted lines")
+            if fixture.indentHeuristic.old != fixture.histogram.old || fixture.indentHeuristic.new != fixture.histogram.new {
+                differences += 1
+            }
+        }
+        // Some fixtures must show the heuristic at work.
+        #expect(differences >= 2)
     }
 
     @Test("Myers diffs are as small as git diff --minimal")

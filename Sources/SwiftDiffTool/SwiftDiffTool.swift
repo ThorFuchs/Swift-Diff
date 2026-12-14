@@ -29,6 +29,7 @@ struct SwiftDiffTool {
           --myers, --minimal      Use Myers' algorithm for the fewest changed lines.
           -U <n>, --unified <n>   Show <n> lines of context (default 3).
           --no-function-names     Leave function names out of hunk headers.
+          --no-indent-heuristic   Don't place ambiguous changes by indentation.
 
         apply: apply a patch from <patch> or standard input to the files it
         names. Nothing changes unless every hunk of every file applies.
@@ -109,6 +110,10 @@ struct SwiftDiffTool {
                 options.algorithm = .myers
             case "--no-function-names":
                 includesFunctionNames = false
+            case "--indent-heuristic":
+                options.indentHeuristic = true
+            case "--no-indent-heuristic":
+                options.indentHeuristic = false
             case "-U", "--unified":
                 options.contextLines = try reader.number(for: argument)
             default:

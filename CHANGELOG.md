@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Indentation heuristic.** Changes that could sit in several places now go
+  where Git's default `--indent-heuristic` puts them, so `TextDiff` and
+  `unifiedDiff` match plain `git diff --histogram`. `DiffOptions` gains
+  `indentHeuristic` (default `true`); `false` gives the 0.2.0 placement,
+  like `--no-indent-heuristic`. `TextMerge` keeps Git's merge-file
+  placement, which doesn't use the heuristic. `swift-diff` gains
+  `--no-indent-heuristic`.
+
 ## 0.2.0
 
 - **Three-way merges.** `TextMerge(base:ours:theirs:)` merges two sides of a

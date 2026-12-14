@@ -6,16 +6,21 @@
 /// lines is the same edit as deleting the first. This follows Git's
 /// `xdl_change_compact`: each group slides up as far as it can, merging with
 /// neighbours, then down as far as it can, and finally back up to line up
-/// with a group of changes in the other text if one is in reach. Git's
-/// indentation heuristic isn't applied; it matches `--no-indent-heuristic`.
+/// with a group of changes in the other text if one is in reach. Otherwise,
+/// with indentation levels, Git's indentation heuristic picks the place
+/// where the group's edges best fit the code's structure.
 struct ChangeCompaction {
     /// The line numbers of one text.
     let records: [Int]
+    /// Each line's indentation for the indentation heuristic, or `nil` to
+    /// leave it out.
+    let indents: [Int]?
     /// The changed flags with a sentinel `false` before and after.
     private(set) var flags: [Bool]
 
-    init(records: [Int], changed: [Bool]) {
+    init(records: [Int], changed: [Bool], indents: [Int]? = nil) {
         self.records = records
+        self.indents = indents
         self.flags = [false] + changed + [false]
     }
 
@@ -106,12 +111,22 @@ struct ChangeCompaction {
                         if !otherGroup.isEmpty { endMatchingOther = group.end }
                     }
                 } while size != group.end - group.start
-                if group.end != earliestEnd && endMatchingOther != -1 {
+                if group.end == earliestEnd {
+                    // The group can't move.
+                } else if endMatchingOther != -1 {
                     while otherGroup.isEmpty {
                         let slid = slideUp(&group)
                         precondition(slid, "Match disappeared")
                         let moved = other.previous(&otherGroup)
                         precondition(moved, "Group sync broken sliding to match")
+                    }
+                } else if let indents {
+                    let best = Self.bestShift(for: group, size: size, earliestEnd: earliestEnd, indents: indents)
+                    while group.end > best {
+                        let slid = slideUp(&group)
+                        precondition(slid, "Best shift unreached")
+                        let moved = other.previous(&otherGroup)
+                        precondition(moved, "Group sync broken sliding to the best shift")
                     }
                 }
             }
@@ -123,13 +138,138 @@ struct ChangeCompaction {
 
     /// Compacts both texts' changes, the old text first, as Git does.
     static func compact(
-        old: [Int], new: [Int], oldChanged: inout [Bool], newChanged: inout [Bool]
+        old: [Int], new: [Int], oldChanged: inout [Bool], newChanged: inout [Bool],
+        oldIndents: [Int]? = nil, newIndents: [Int]? = nil
     ) {
-        var oldFile = ChangeCompaction(records: old, changed: oldChanged)
-        var newFile = ChangeCompaction(records: new, changed: newChanged)
+        var oldFile = ChangeCompaction(records: old, changed: oldChanged, indents: oldIndents)
+        var newFile = ChangeCompaction(records: new, changed: newChanged, indents: newIndents)
         oldFile.compact(against: newFile)
         newFile.compact(against: oldFile)
         oldChanged = oldFile.changed
         newChanged = newFile.changed
+    }
+
+    // MARK: Indentation heuristic
+
+    /// The end, between the group's highest place and its current, lowest
+    /// one, where the group's two edges score best (Git's
+    /// `XDF_INDENT_HEURISTIC`).
+    static func bestShift(for group: Group, size: Int, earliestEnd: Int, indents: [Int]) -> Int {
+        var shift = max(earliestEnd, group.end - size - 1, group.end - maximumSliding)
+        var best = -1
+        var bestScore = SplitScore()
+        while shift <= group.end {
+            var score = SplitScore()
+            score.add(SplitMeasurement(at: shift, indents: indents))
+            score.add(SplitMeasurement(at: shift - size, indents: indents))
+            if best == -1 || score.compare(to: bestScore) <= 0 {
+                bestScore = score
+                best = shift
+            }
+            shift += 1
+        }
+        return best
+    }
+
+    /// How far the heuristic looks back from the lowest place.
+    static let maximumSliding = 100
+
+    /// The indentation of a line, with tabs to multiples of 8, at most 200;
+    /// -1 for a blank line.
+    static func indent(of line: Substring) -> Int {
+        var indent = 0
+        for byte in line.utf8 {
+            switch byte {
+            case 0x20: indent += 1
+            case 0x09: indent += 8 - indent % 8
+            case 0x0A, 0x0B, 0x0C, 0x0D: break
+            default: return indent
+            }
+            if indent >= 200 { return 200 }
+        }
+        return -1
+    }
+
+    /// The surroundings of a split between two lines.
+    struct SplitMeasurement {
+        var endOfFile: Bool
+        /// The indentation of the line after the split, -1 when blank.
+        var indent: Int
+        /// The blank lines just above the split.
+        var preBlank = 0
+        /// The indentation of the nearest non-blank line above, -1 if none.
+        var preIndent = -1
+        /// The blank lines after the line after the split.
+        var postBlank = 0
+        /// The indentation of the nearest non-blank line after that.
+        var postIndent = -1
+
+        init(at split: Int, indents: [Int]) {
+            if split >= indents.count {
+                endOfFile = true
+                indent = -1
+            } else {
+                endOfFile = false
+                indent = indents[split]
+            }
+            var index = split - 1
+            while index >= 0 {
+                preIndent = indents[index]
+                if preIndent != -1 { break }
+                preBlank += 1
+                if preBlank == 20 {
+                    preIndent = 0
+                    break
+                }
+                index -= 1
+            }
+            index = split + 1
+            while index < indents.count {
+                postIndent = indents[index]
+                if postIndent != -1 { break }
+                postBlank += 1
+                if postBlank == 20 {
+                    postIndent = 0
+                    break
+                }
+                index += 1
+            }
+        }
+    }
+
+    /// The badness of a split; lower is better.
+    struct SplitScore {
+        var effectiveIndent = 0
+        var penalty = 0
+
+        mutating func add(_ measurement: SplitMeasurement) {
+            if measurement.preIndent == -1 && measurement.preBlank == 0 { penalty += 1 }
+            if measurement.endOfFile { penalty += 21 }
+            let postBlank = measurement.indent == -1 ? 1 + measurement.postBlank : 0
+            let totalBlank = measurement.preBlank + postBlank
+            penalty += -30 * totalBlank
+            penalty += 6 * postBlank
+            let indent = measurement.indent != -1 ? measurement.indent : measurement.postIndent
+            let anyBlanks = totalBlank != 0
+            effectiveIndent += indent
+            if indent == -1 || measurement.preIndent == -1 {
+                // Nothing to compare.
+            } else if indent > measurement.preIndent {
+                penalty += anyBlanks ? 10 : -4
+            } else if indent == measurement.preIndent {
+                // Same level.
+            } else if measurement.postIndent != -1 && measurement.postIndent > indent {
+                // Probably the start of a block.
+                penalty += anyBlanks ? 17 : 24
+            } else {
+                // Probably the end of a block.
+                penalty += anyBlanks ? 17 : 23
+            }
+        }
+
+        func compare(to other: SplitScore) -> Int {
+            let indents = (effectiveIndent > other.effectiveIndent ? 1 : 0) - (effectiveIndent < other.effectiveIndent ? 1 : 0)
+            return 60 * indents + penalty - other.penalty
+        }
     }
 }
