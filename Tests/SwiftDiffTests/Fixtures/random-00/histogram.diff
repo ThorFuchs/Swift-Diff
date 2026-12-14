@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index c95779a..98884bd 100644
+--- a/old
++++ b/new
+@@ -0,0 +1 @@
++enum Kind {
+@@ -4 +4,0 @@ extension Item: Sendable {}
+-    case one, two
+@@ -5,0 +6 @@ extension Item: Sendable {}
++    func load() {
+@@ -10,0 +12 @@ enum Kind {
++    @MainActor

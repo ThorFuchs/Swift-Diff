@@ -1,0 +1,39 @@
+    let name: String
+struct Item {
+#endif
+enum Kind {
+    case one, two
+    case one, two
+enum Kind {
+
+        print(value)
+struct Item {
+enum Kind {
+    func load() {
+enum Kind {
+#endif
+#if DEBUG
+    }
+    let name: String
+extension Item: Sendable {}
+        guard let value else { return }
+        print(value)
+// MARK: - Helpers
+    let name: String
+
+#if DEBUG
+import Foundation
+// MARK: - Helpers
+struct Item {
+// MARK: - Helpers
+    }
+// MARK: - Helpers
+#if DEBUG
+struct Item {
+    @MainActor
+import Foundation
+        try await save()
+struct Item {
+    func load() {
+        try await save()
+

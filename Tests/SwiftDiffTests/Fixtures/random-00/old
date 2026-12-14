@@ -1,0 +1,10 @@
+struct Item {
+extension Item: Sendable {}
+extension Item: Sendable {}
+    case one, two
+    }
+        count += 1
+enum Kind {
+enum Kind {
+        try await save()
+#if DEBUG

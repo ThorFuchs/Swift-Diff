@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index 094f9e4..b924837 100644
+--- a/old
++++ b/new
+@@ -12,3 +11,0 @@ enum Kind {
+-struct Item {
+-        guard let value else { return }
+-
+@@ -36,0 +34,3 @@ extension Item: Sendable {}
++struct Item {
++        guard let value else { return }
++

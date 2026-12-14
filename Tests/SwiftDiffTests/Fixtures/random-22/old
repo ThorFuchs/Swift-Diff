@@ -1,0 +1,47 @@
+        try await save()
+struct Item {
+        guard let value else { return }
+}
+#endif
+#endif
+    let name: String
+        try await save()
+extension Item: Sendable {}
+extension Item: Sendable {}
+    }
+        guard let value else { return }
+// MARK: - Helpers
+
+}
+    @MainActor
+
+}
+extension Item: Sendable {}
+#endif
+    @MainActor
+    }
+        print(value)
+    case one, two
+    @MainActor
+#endif
+enum Kind {
+    init() {}
+        try await save()
+import Foundation
+        return nil
+struct Item {
+        return nil
+import Foundation
+    }
+        print(value)
+}
+    var count = 0
+        try await save()
+        guard let value else { return }
+import Foundation
+
+}
+enum Kind {
+extension Item: Sendable {}
+    }
+struct Item {

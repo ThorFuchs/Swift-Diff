@@ -1,0 +1,7 @@
+diff --git a/old b/new
+index e69de29..66a52ee 100644
+--- a/old
++++ b/new
+@@ -0,0 +1,2 @@
++first
++second

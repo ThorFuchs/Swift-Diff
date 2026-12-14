@@ -1,0 +1,17 @@
+diff --git a/old b/new
+index c0316fd..7ee3c47 100644
+--- a/old
++++ b/new
+@@ -21 +20,0 @@ extension Item: Sendable {}
+-    @MainActor
+@@ -25,0 +25 @@ extension Item: Sendable {}
++    }
+@@ -28,0 +29 @@ enum Kind {
++    func load() {
+@@ -31 +31,0 @@ import Foundation
+-        return nil
+@@ -32,0 +33 @@ struct Item {
++        count += 1
+@@ -46,2 +46,0 @@ extension Item: Sendable {}
+-    }
+-struct Item {

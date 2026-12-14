@@ -1,0 +1,14 @@
+diff --git a/old b/new
+index fd2d485..dda99cf 100644
+--- a/old
++++ b/new
+@@ -1,0 +2,4 @@ struct S {
++    func three() {
++        print(3)
++    }
++
+@@ -9,4 +12,0 @@ struct S {
+-
+-    func three() {
+-        print(3)
+-    }

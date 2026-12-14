@@ -1,0 +1,45 @@
+        count += 1
+        return nil
+    var count = 0
+        try await save()
+import Foundation
+        try await save()
+        try await save()
+        print(value)
+        guard let value else { return }
+        return nil
+        count += 1
+import Foundation
+import Foundation
+        guard let value else { return }
+        try await save()
+    init() {}
+#if DEBUG
+        guard let value else { return }
+struct Item {
+        return nil
+    case one, two
+    @MainActor
+}
+    var count = 0
+        try await save()
+
+    case one, two
+extension Item: Sendable {}
+        guard let value else { return }
+struct Item {
+    case one, two
+extension Item: Sendable {}
+struct Item {
+
+import Foundation
+    case one, two
+        count += 1
+    init() {}
+
+        count += 1
+extension Item: Sendable {}
+        return nil
+        print(value)
+    let name: String
+        count += 1

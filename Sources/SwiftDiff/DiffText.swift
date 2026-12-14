@@ -9,8 +9,9 @@ public import Foundation
 /// Swift-LSP, so ranges need no conversion.
 ///
 /// A line feed (LF), a carriage return followed by a line feed (CRLF) and a
-/// lone carriage return (CR) each end a line. Other Unicode line separators
-/// don't, matching Git.
+/// lone carriage return (CR) each end a line, as in Apple's text system.
+/// Other Unicode line separators don't. Git ends lines only at LF, so for
+/// texts with lone CRs, line numbers differ from Git's.
 public struct DiffText: Sendable, Hashable {
     /// The full text.
     public let string: String

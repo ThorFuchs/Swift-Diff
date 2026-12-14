@@ -1,0 +1,14 @@
+diff --git a/old b/new
+index 2620182..0a9e41d 100644
+--- a/old
++++ b/new
+@@ -1,0 +2,2 @@ enum Kind {
++    init() {}
++    let name: String
+@@ -7,2 +8,0 @@ struct Item {
+-    init() {}
+-    }
+@@ -10 +9,0 @@ struct Item {
+-        print(value)
+@@ -12,0 +12 @@ enum Kind {
++        print(value)

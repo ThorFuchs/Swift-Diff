@@ -1,0 +1,59 @@
+    init() {}
+        print(value)
+extension Item: Sendable {}
+        guard let value else { return }
+#if DEBUG
+    @MainActor
+    init() {}
+extension Item: Sendable {}
+extension Item: Sendable {}
+import Foundation
+    @MainActor
+        count += 1
+        return nil
+
+extension Item: Sendable {}
+    }
+enum Kind {
+#if DEBUG
+    init() {}
+        return nil
+    init() {}
+        count += 1
+    }
+    case one, two
+#endif
+    init() {}
+        try await save()
+        guard let value else { return }
+        try await save()
+        print(value)
+// MARK: - Helpers
+        try await save()
+    case one, two
+extension Item: Sendable {}
+    init() {}
+        print(value)
+#if DEBUG
+    func load() {
+// MARK: - Helpers
+        guard let value else { return }
+import Foundation
+
+        return nil
+    case one, two
+enum Kind {
+#endif
+extension Item: Sendable {}
+    init() {}
+    let name: String
+    func load() {
+        guard let value else { return }
+    init() {}
+#endif
+extension Item: Sendable {}
+    init() {}
+#if DEBUG
+        try await save()
+
+// MARK: - Helpers

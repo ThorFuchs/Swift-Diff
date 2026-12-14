@@ -1,0 +1,12 @@
+enum Kind {
+struct Item {
+extension Item: Sendable {}
+extension Item: Sendable {}
+    }
+    func load() {
+        count += 1
+enum Kind {
+enum Kind {
+        try await save()
+#if DEBUG
+    @MainActor

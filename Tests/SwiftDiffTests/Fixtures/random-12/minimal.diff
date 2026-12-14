@@ -1,0 +1,6 @@
+diff --git a/old b/new
+index 749f163..ff34d07 100644
+--- a/old
++++ b/new
+@@ -6,0 +7 @@ enum Kind {
++        try await save()

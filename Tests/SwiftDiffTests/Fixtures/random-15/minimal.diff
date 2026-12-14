@@ -1,0 +1,17 @@
+diff --git a/old b/new
+index 9874bd2..e3d70d2 100644
+--- a/old
++++ b/new
+@@ -1,0 +2 @@
++        try await save()
+@@ -5 +5,0 @@
+-struct Item {
+@@ -7,3 +7 @@ struct Item {
+-        try await save()
+-    }
+-        guard let value else { return }
++
+@@ -12 +10,2 @@ struct Item {
+-#endif
++    }
++        guard let value else { return }
