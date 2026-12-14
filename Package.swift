@@ -7,10 +7,19 @@ let package = Package(
     platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "SwiftDiff", targets: ["SwiftDiff"]),
+        .executable(name: "swift-diff", targets: ["SwiftDiffTool"]),
     ],
     targets: [
         .target(
             name: "SwiftDiff",
+            swiftSettings: [
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+            ]
+        ),
+        .executableTarget(
+            name: "SwiftDiffTool",
+            dependencies: ["SwiftDiff"],
             swiftSettings: [
                 .enableUpcomingFeature("ExistentialAny"),
                 .enableUpcomingFeature("InternalImportsByDefault"),
