@@ -29,6 +29,12 @@ struct SwiftDiffTool {
           --myers, --minimal      Use Myers' algorithm for the fewest changed lines.
           -U <n>, --unified <n>   Show <n> lines of context (default 3).
           --no-function-names     Leave function names out of hunk headers.
+          --no-indent-heuristic   Don't place ambiguous changes by indentation.
+          -w, --ignore-all-space  Ignore all white space.
+          -b, --ignore-space-change
+                                  Ignore changes in the amount of white space.
+          --ignore-space-at-eol   Ignore white space at line ends.
+          --ignore-cr-at-eol      Ignore carriage returns at line ends.
 
         apply: apply a patch from <patch> or standard input to the files it
         names. Nothing changes unless every hunk of every file applies.
@@ -37,6 +43,7 @@ struct SwiftDiffTool {
           --directory <dir>       Apply in <dir> (default: current directory).
           --fuzz <n>              Let hunks ignore <n> context lines at each end (default 0).
           --check                 Only check that the patch applies.
+          --ignore-whitespace     Match lines that differ in the amount of white space.
 
         merge: merge the changes from <base> to <theirs> into <ours>, like
         git merge-file. Writes the result to <ours>, with conflict markers
@@ -109,6 +116,18 @@ struct SwiftDiffTool {
                 options.algorithm = .myers
             case "--no-function-names":
                 includesFunctionNames = false
+            case "--indent-heuristic":
+                options.indentHeuristic = true
+            case "--no-indent-heuristic":
+                options.indentHeuristic = false
+            case "-w", "--ignore-all-space":
+                options.ignoredWhitespace = .all
+            case "-b", "--ignore-space-change":
+                options.ignoredWhitespace = .changes
+            case "--ignore-space-at-eol":
+                options.ignoredWhitespace = .atEndOfLine
+            case "--ignore-cr-at-eol":
+                options.ignoredWhitespace = .carriageReturnAtEndOfLine
             case "-U", "--unified":
                 options.contextLines = try reader.number(for: argument)
             default:
@@ -242,6 +261,8 @@ struct SwiftDiffTool {
                 options.fuzz = try reader.number(for: argument)
             case "--check":
                 checkOnly = true
+            case "--ignore-whitespace", "--ignore-space-change":
+                options.ignoredWhitespace = .changes
             default:
                 if let value = reader.attachedValue(argument, short: "-p", long: nil) {
                     strip = try ArgumentReader.number(value, for: "-p")

@@ -1,0 +1,20 @@
+diff --git a/old b/new
+index 737a2ff..fe7c0cf 100644
+--- a/old
++++ b/new
+@@ -1,13 +1,9 @@
+ }
+-	}
+- b
+-  a
++{ 
+    
+ 	
+-foo(bar)	
+-	
+ 	x = 1
+-  	
++x	=	1 
+ 		
+  }	
+   }

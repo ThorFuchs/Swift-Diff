@@ -44,7 +44,7 @@ struct UnifiedDiffTests {
     func matchesGit() throws {
         for fixture in try GitPatchFixture.all() {
             for (context, output) in fixture.gitOutput {
-                let diff = TextDiff(old: fixture.old, new: fixture.new, options: DiffOptions(contextLines: context))
+                let diff = TextDiff(old: fixture.old, new: fixture.new, options: DiffOptions(contextLines: context, indentHeuristic: false))
                 #expect(
                     diff.unifiedDiff(oldName: "a/old", newName: "b/new") == GitPatchFixture.body(output),
                     "\(fixture.name), -U\(context)"

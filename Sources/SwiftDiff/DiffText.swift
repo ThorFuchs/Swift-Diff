@@ -113,7 +113,7 @@ public struct DiffText: Sendable, Hashable {
         return low
     }
 
-    private func substring(_ range: NSRange) -> Substring {
+    func substring(_ range: NSRange) -> Substring {
         let utf16 = string.utf16
         let start = utf16.index(utf16.startIndex, offsetBy: range.location)
         let end = utf16.index(start, offsetBy: range.length)

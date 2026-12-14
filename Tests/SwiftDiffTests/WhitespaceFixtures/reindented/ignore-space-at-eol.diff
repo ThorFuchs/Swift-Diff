@@ -1,0 +1,13 @@
+diff --git a/old b/new
+index 6d74730..1d8a7f3 100644
+--- a/old
++++ b/new
+@@ -1,5 +1,5 @@
+ func f() {
+-    if x {
+-        run()
+-    }
++  if x {
++      run()
++  }
+ }

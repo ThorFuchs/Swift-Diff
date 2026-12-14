@@ -63,7 +63,24 @@ The default algorithm is Histogram, as in `git diff --histogram`: it anchors
 on rare lines and gives diffs that are easier to read. `DiffOptions(algorithm:
 .myers)` finds the fewest changed lines instead, as `git diff --minimal`
 does. Lines compare by their exact bytes and line endings, like Git, and
-changes are placed where Git places them.
+changes are placed where Git places them, including Git's indentation
+heuristic (`DiffOptions(indentHeuristic: false)` turns it off).
+`DiffOptions(ignoredWhitespace:)` ignores white space like Git's `-w`, `-b`,
+`--ignore-space-at-eol` and `--ignore-cr-at-eol`.
+
+### Changed words
+
+`inlineDiffs()` tells which words changed within replaced lines, as UTF-16
+ranges for highlighting:
+
+```swift
+let diff = TextDiff(old: "let total = price * 2\n", new: "let total = price * count\n")
+let inline = diff.inlineDiffs()[0]
+inline.deletedRanges     // [{20, 1}]: "2"
+inline.insertedRanges    // [{20, 5}]: "count"
+```
+
+`inlineDiffs(granularity: .characters)` compares characters instead.
 
 ## Patches
 

@@ -13,6 +13,28 @@ public enum DiffAlgorithm: Sendable, Hashable, CaseIterable {
     case myers
 }
 
+/// Which white space differences lines may have and still count as equal.
+///
+/// Each case also ignores what the ones before it ignore. Lines that differ
+/// only in a final newline count as equal with every case but ``none``, as
+/// in Git.
+public enum IgnoredWhitespace: Sendable, Hashable, CaseIterable {
+    /// Lines must be equal byte for byte. The default.
+    case none
+    /// A carriage return before the line feed is ignored, as
+    /// `git diff --ignore-cr-at-eol` does.
+    case carriageReturnAtEndOfLine
+    /// White space at the end of a line is ignored, as
+    /// `git diff --ignore-space-at-eol` does.
+    case atEndOfLine
+    /// Changes in the amount of white space are ignored, as `git diff -b`
+    /// does: a run of white space matches any other run, and white space at
+    /// the end of a line is ignored.
+    case changes
+    /// All white space is ignored, as `git diff -w` does.
+    case all
+}
+
 /// Options for comparing two texts.
 public struct DiffOptions: Sendable, Hashable {
     /// The algorithm that finds the changed lines. The default is
@@ -24,15 +46,43 @@ public struct DiffOptions: Sendable, Hashable {
     /// unchanged lines share a hunk.
     public var contextLines: Int
 
+    /// Whether changes that could sit in several places go where their
+    /// edges best fit the indentation, as with Git's default
+    /// `--indent-heuristic`. The default is `true`; `false` matches
+    /// `--no-indent-heuristic`.
+    ///
+    /// A block of code added after a similar block, for example, then starts
+    /// at its first line rather than inside the block before it.
+    public var indentHeuristic: Bool
+
+    /// Which white space differences lines may have and still count as
+    /// equal. The default is ``IgnoredWhitespace/none``.
+    ///
+    /// Ignored differences don't make a line changed, but the lines keep
+    /// their text: unified diffs show context lines as they are in the new
+    /// text, as Git does.
+    public var ignoredWhitespace: IgnoredWhitespace
+
     /// Creates options.
     ///
     /// - Parameters:
     ///   - algorithm: The algorithm that finds the changed lines.
     ///   - contextLines: The number of unchanged lines around each change;
     ///     negative values count as 0.
-    public init(algorithm: DiffAlgorithm = .histogram, contextLines: Int = 3) {
+    ///   - indentHeuristic: Whether ambiguous changes are placed by
+    ///     indentation, like Git's default.
+    ///   - ignoredWhitespace: Which white space differences lines may have
+    ///     and still count as equal.
+    public init(
+        algorithm: DiffAlgorithm = .histogram,
+        contextLines: Int = 3,
+        indentHeuristic: Bool = true,
+        ignoredWhitespace: IgnoredWhitespace = .none
+    ) {
         self.algorithm = algorithm
         self.contextLines = max(0, contextLines)
+        self.indentHeuristic = indentHeuristic
+        self.ignoredWhitespace = ignoredWhitespace
     }
 }
 
@@ -48,7 +98,9 @@ public struct DiffOptions: Sendable, Hashable {
 /// Lines compare by their exact text and terminator, like Git: a line that
 /// gains or loses its final newline, or changes from LF to CRLF, is a
 /// changed line. Changed lines are placed where Git places them, so the
-/// result matches `git diff --histogram --no-indent-heuristic`.
+/// result matches `git diff --histogram`, or with
+/// ``DiffOptions/indentHeuristic`` off, `git diff --histogram
+/// --no-indent-heuristic`.
 public struct TextDiff: Sendable, Hashable {
     /// The old text.
     public let old: DiffText
@@ -89,7 +141,7 @@ public struct TextDiff: Sendable, Hashable {
         self.old = old
         self.new = new
         self.options = options
-        let table = LineTable(old: old, new: new)
+        let table = LineTable(old: old, new: new, ignoredWhitespace: options.ignoredWhitespace)
         var oldChanged = [Bool](repeating: false, count: table.old.count)
         var newChanged = [Bool](repeating: false, count: table.new.count)
         switch options.algorithm {
@@ -98,7 +150,11 @@ public struct TextDiff: Sendable, Hashable {
         case .myers:
             MyersDiff.run(table.old, table.new, 0, table.old.count, 0, table.new.count, &oldChanged, &newChanged)
         }
-        ChangeCompaction.compact(old: table.old, new: table.new, oldChanged: &oldChanged, newChanged: &newChanged)
+        ChangeCompaction.compact(
+            old: table.old, new: table.new, oldChanged: &oldChanged, newChanged: &newChanged,
+            oldIndents: options.indentHeuristic ? old.lines.indices.map { ChangeCompaction.indent(of: old.fullLine($0)) } : nil,
+            newIndents: options.indentHeuristic ? new.lines.indices.map { ChangeCompaction.indent(of: new.fullLine($0)) } : nil
+        )
         changedOldLines = IndexSet(oldChanged.indices.filter { oldChanged[$0] })
         changedNewLines = IndexSet(newChanged.indices.filter { newChanged[$0] })
         hunks = DiffHunk.build(oldChanged: oldChanged, newChanged: newChanged, contextLines: options.contextLines)

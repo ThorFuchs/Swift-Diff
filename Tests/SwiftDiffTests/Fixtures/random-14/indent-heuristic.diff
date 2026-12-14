@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index 8894a91..d58d45a 100644
+--- a/old
++++ b/new
+@@ -4 +3,0 @@
+-    init() {}
+@@ -14,2 +13 @@ struct Item {
+-struct Item {
+-    init() {}
++        return nil
+@@ -16,0 +15 @@ struct Item {
++        guard let value else { return }

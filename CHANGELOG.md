@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+- **Indentation heuristic.** Changes that could sit in several places now go
+  where Git's default `--indent-heuristic` puts them, so `TextDiff` and
+  `unifiedDiff` match plain `git diff --histogram`. `DiffOptions` gains
+  `indentHeuristic` (default `true`); `false` gives the 0.2.0 placement,
+  like `--no-indent-heuristic`. `TextMerge` keeps Git's merge-file
+  placement, which doesn't use the heuristic. `swift-diff` gains
+  `--no-indent-heuristic`.
+- **Ignoring white space.** `DiffOptions.ignoredWhitespace` takes an
+  `IgnoredWhitespace`: `.carriageReturnAtEndOfLine`, `.atEndOfLine`,
+  `.changes` or `.all`, like Git's `--ignore-cr-at-eol`,
+  `--ignore-space-at-eol`, `-b` and `-w`; 17 fixtures check the output
+  against Git. `PatchOptions.ignoredWhitespace` lets patches apply to lines
+  that differ in ignored white space, like `git apply --ignore-whitespace`,
+  keeping the text's own context lines. `swift-diff` gains `-w`, `-b`,
+  `--ignore-space-at-eol`, `--ignore-cr-at-eol` and, for `apply`,
+  `--ignore-whitespace`.
+- **Inline differences.** `TextDiff.inlineDiffs(granularity:)` finds the
+  words (`.words`, the default) or characters (`.characters`) that changed
+  within replaced lines and returns `InlineDiff` values with UTF-16
+  `NSRange`s in the old and new text, ready for highlighting. Changed words
+  separated only by spaces join into one range.
+- **Context lines from the new text.** Unified diffs take context lines from
+  the new text, as Git does. Without ignored white space nothing changes,
+  since the lines are equal.
+
 ## 0.2.0
 
 - **Three-way merges.** `TextMerge(base:ours:theirs:)` merges two sides of a

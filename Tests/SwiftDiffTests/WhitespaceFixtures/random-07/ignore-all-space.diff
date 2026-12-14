@@ -1,0 +1,33 @@
+diff --git a/old b/new
+index a3429e1..dbffc11 100644
+--- a/old
++++ b/new
+@@ -1,15 +1,14 @@
+-	} 
+- 
+-}
+-}
+-b	
+-	b
+-x = 1
+-{
+-x  =  1
+-{
+- {
+-  
+-b	
+-  }
++	foo(bar)
++ 
++  }
++}
++b	
++	b
++ foo(bar)	
++{
++x  =  1
++{
++ {
++b	
++{ 
+  foo(bar) 

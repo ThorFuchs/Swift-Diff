@@ -1,0 +1,24 @@
+diff --git a/old b/new
+index 13484ce..d5eb375 100644
+--- a/old
++++ b/new
+@@ -8,3 +7,0 @@ enum Kind {
+-
+-        print(value)
+-struct Item {
+@@ -12 +8,0 @@ enum Kind {
+-    func load() {
+@@ -15,0 +12,3 @@ enum Kind {
++
++        print(value)
++struct Item {
+@@ -16,0 +16 @@ enum Kind {
++#if DEBUG
+@@ -21 +20,0 @@ extension Item: Sendable {}
+-// MARK: - Helpers
+@@ -23,0 +23 @@ extension Item: Sendable {}
++#if DEBUG
+@@ -30,0 +31 @@ struct Item {
++// MARK: - Helpers
+@@ -39,0 +41 @@ struct Item {
++    case one, two

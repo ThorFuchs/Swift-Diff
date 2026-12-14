@@ -19,13 +19,15 @@ count=0
 for directory in Tests/SwiftDiffTests/Fixtures/*/; do
     name=$(basename "$directory")
     count=$((count + 1))
-    for pair in "unified.diff:3" "histogram.diff:0"; do
-        file=${pair%%:*}
-        context=${pair##*:}
+    for check in "unified.diff:3:--no-indent-heuristic" "histogram.diff:0:--no-indent-heuristic" "indent-heuristic.diff:0:--indent-heuristic"; do
+        file=${check%%:*}
+        rest=${check#*:}
+        context=${rest%%:*}
+        heuristic=${rest#*:}
         # Git's output from the --- line on, without diff --git and index.
         sed -n '/^--- /,$p' "$directory/$file" > "$work/expected"
         status=0
-        (cd "$directory" && "$tool" -U "$context" old new) > "$work/actual" || status=$?
+        (cd "$directory" && "$tool" "$heuristic" -U "$context" old new) > "$work/actual" || status=$?
         if [ -s "$directory/$file" ]; then expected_status=1; else expected_status=0; fi
         [ "$status" -eq "$expected_status" ] || fail "$name -U$context: exit status $status"
         cmp -s "$work/expected" "$work/actual" || fail "$name -U$context: output differs from Git"
@@ -41,6 +43,16 @@ for directory in Tests/SwiftDiffTests/Fixtures/*/; do
             || fail "$name -U$context: apply"
         cmp -s "$work/tree/new" "$directory/new" || fail "$name -U$context: applied text differs"
         [ ! -e "$work/tree/old" ] || fail "$name -U$context: old file left after the rename"
+    done
+done
+for directory in Tests/SwiftDiffTests/WhitespaceFixtures/*/; do
+    name=$(basename "$directory")
+    for check in "ignore-all-space.diff:-w" "ignore-space-change.diff:-b" "ignore-space-at-eol.diff:--ignore-space-at-eol" "ignore-cr-at-eol.diff:--ignore-cr-at-eol"; do
+        file=${check%%:*}
+        flag=${check#*:}
+        sed -n '/^--- /,$p' "$directory/$file" > "$work/expected"
+        (cd "$directory" && "$tool" "$flag" old new) > "$work/actual" || true
+        cmp -s "$work/expected" "$work/actual" || fail "$name $flag: output differs from Git"
     done
 done
 merges=0

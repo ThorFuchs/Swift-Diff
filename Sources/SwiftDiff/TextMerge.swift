@@ -308,7 +308,8 @@ struct ThreeWayMerge {
     }
 
     func regions() -> [MergeRegion] {
-        let diffOptions = DiffOptions(algorithm: options.algorithm, contextLines: 0)
+        // git merge-file doesn't use the indentation heuristic.
+        let diffOptions = DiffOptions(algorithm: options.algorithm, contextLines: 0, indentHeuristic: false)
         let oursEdits = TextDiff(old: base, new: ours, options: diffOptions).edits
         let theirsEdits = TextDiff(old: base, new: theirs, options: diffOptions).edits
         if oursEdits.isEmpty {
@@ -413,7 +414,7 @@ struct ThreeWayMerge {
             }
             let oursText = DiffText(change.ours.map { ours.fullLine($0) }.joined())
             let theirsText = DiffText(change.theirs.map { theirs.fullLine($0) }.joined())
-            let edits = TextDiff(old: oursText, new: theirsText, options: DiffOptions(algorithm: options.algorithm, contextLines: 0)).edits
+            let edits = TextDiff(old: oursText, new: theirsText, options: DiffOptions(algorithm: options.algorithm, contextLines: 0, indentHeuristic: false)).edits
             guard !edits.isEmpty else {
                 var equal = change
                 equal.mode = 4

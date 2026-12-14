@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index cc08c44..0cb7be4 100644
+--- a/old
++++ b/new
+@@ -3,2 +2,0 @@ import Foundation
+-        guard let value else { return }
+-        try await save()
+@@ -18 +15,0 @@ import Foundation
+-    case one, two
+@@ -38,0 +36,2 @@ struct Item {
++        guard let value else { return }
++        try await save()

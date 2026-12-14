@@ -115,11 +115,13 @@ public struct FilePatch: Sendable, Hashable {
                 }
                 searchLimit = hunk.oldLines.lowerBound - 1
             }
+            // Context lines come from the new text, as in Git: with ignored
+            // white space they can differ from the old ones.
             let lines = hunk.changes.map { change in
                 switch change.kind {
-                case .context, .deleted:
+                case .deleted:
                     PatchLine(kind: change.kind, line: change.oldLine ?? 0, of: diff.old)
-                case .inserted:
+                case .context, .inserted:
                     PatchLine(kind: change.kind, line: change.newLine ?? 0, of: diff.new)
                 }
             }
