@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Three-way merges.** `TextMerge(base:ours:theirs:)` merges two sides of a
   common base. Changes of one side and identical changes merge cleanly;
