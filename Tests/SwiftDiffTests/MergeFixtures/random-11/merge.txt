@@ -1,0 +1,13 @@
+<<<<<<< ours
+                emitter.addText(length: buffer.length)
+}
+=======
+>>>>>>> theirs
+                return
+            if buffer.length >= RuleMatchCache.cancellationProgressMinimumLength,
+                processKeywordsCancellable(
+                    pattern: pattern,
+                    caseInsensitive: caseInsensitive,
+                    cancellationProbe: cancellationProbe
+                )
+            let caseInsensitive = language.caseInsensitive

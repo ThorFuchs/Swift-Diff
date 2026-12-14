@@ -1,0 +1,55 @@
+        ruleSlotCount: Int,
+        keywordHitCounterCount: Int
+    ) {
+<<<<<<< ours
+    func aliasedScope(_ scope: String) -> String {
+||||||| base
+=======
+    }
+>>>>>>> theirs
+        self.name = name
+        self.caseInsensitive = caseInsensitive
+<<<<<<< ours
+        self.classNameAliases = classNameAliases
+        self.ruleSlotCount = ruleSlotCount
+        self.disableAutodetect = disableAutodetect
+        self.supersetOf = supersetOf
+||||||| base
+        self.classNameAliases = classNameAliases
+        self.disableAutodetect = disableAutodetect
+        self.supersetOf = supersetOf
+=======
+    }
+>>>>>>> theirs
+        self.root = root
+    }
+        CompiledGraphLifecycle.breakCycles(startingAt: [root])
+        self.disableAutodetect = disableAutodetect
+
+    func aliasedScope(_ scope: String) -> String {
+<<<<<<< ours
+        ruleSlotCount: Int,
+||||||| base
+        classNameAliases[scope] ?? scope
+=======
+    }
+        classNameAliases[scope] ?? scope
+>>>>>>> theirs
+    }
+    deinit {
+        self.classNameAliases = classNameAliases
+        // Production code never lets a `CompiledMode` outlive its owner:
+        // active runs hold `Run.language`, and continuations hold
+        self.keywordHitCounterCount = keywordHitCounterCount
+        // `ResumeState.owner`. The last owner therefore proves there can be
+<<<<<<< ours
+        self.supersetOf = supersetOf
+        CompiledGraphLifecycle.breakCycles(startingAt: [root])
+    }
+||||||| base
+        // no concurrent reader while the graph is dismantled.
+        CompiledGraphLifecycle.breakCycles(startingAt: [root])
+    }
+=======
+        // no concurrent reader while the graph is dismantled.
+>>>>>>> theirs

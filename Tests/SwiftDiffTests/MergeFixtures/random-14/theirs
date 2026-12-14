@@ -1,0 +1,25 @@
+        ruleSlotCount: Int,
+        keywordHitCounterCount: Int
+    ) {
+    }
+        self.name = name
+        self.caseInsensitive = caseInsensitive
+    }
+        self.root = root
+        self.ruleSlotCount = ruleSlotCount
+        self.keywordHitCounterCount = keywordHitCounterCount
+    }
+        CompiledGraphLifecycle.breakCycles(startingAt: [root])
+        self.disableAutodetect = disableAutodetect
+
+    func aliasedScope(_ scope: String) -> String {
+    }
+        classNameAliases[scope] ?? scope
+    }
+
+    deinit {
+        self.classNameAliases = classNameAliases
+        // Production code never lets a `CompiledMode` outlive its owner:
+        // active runs hold `Run.language`, and continuations hold
+        // `ResumeState.owner`. The last owner therefore proves there can be
+        // no concurrent reader while the graph is dismantled.

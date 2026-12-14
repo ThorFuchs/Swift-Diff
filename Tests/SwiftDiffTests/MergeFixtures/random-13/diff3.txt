@@ -1,0 +1,53 @@
+
+                    // Literals and names.
+
+                    // Single characters.
+<<<<<<< ours
+                        begin: #"'(?=\\?.')"#,
+                    Mode(
+                        end: "'",
+||||||| base
+                    Mode(
+                        scope: "string",
+                        begin: #"'(?=\\?.')"#,
+                        end: "'",
+                        contains: [
+=======
+                    constructor,
+                    Mode(
+                        scope: "string",
+                        ]
+                        contains: [
+>>>>>>> theirs
+                            Mode(scope: "char.escape", match: #"\\."#),
+                        ]
+                    ),
+                    preprocessor,
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+                    CommonModes.quoteStringMode,
+                    number,
+<<<<<<< ours
+                        scope: "string",
+                    constructor,
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    // No markup, prevents infix operators from being recognized as comments.
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+
+||||||| base
+                    constructor,
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    // No markup, prevents infix operators from being recognized as comments.
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+                    comment,
+=======
+>>>>>>> theirs
+                    // No markup, relevance booster
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    Mode(begin: "->|<-"),
+                ]
+                        ]
+        )
+                    comment,
+    }
+}
+                    // No markup, prevents infix operators from being recognized as comments.

@@ -1,0 +1,22 @@
+            comment,
+            namedFun,
+            blockStatements,
+            functionCall,
+            sigil,
+            tripleQuote,
+            CommonModes.quoteStringMode,
+            number,
+            tuple,
+            var1,
+            var2,
+            recordAccess,
+            charLiteral,
+        ]
+        functionCallParen.contains = basicModes
+        tuple.contains = basicModes
+        recordAccessBrace.contains = basicModes
+
+        let directives = [
+            "-module",
+            "-record",
+            "-undef",

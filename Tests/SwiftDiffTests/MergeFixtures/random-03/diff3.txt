@@ -1,0 +1,18 @@
+<<<<<<< ours
+        )
+            disableAutodetect: true,
+||||||| base
+            aliases: ["text", "txt"],
+            disableAutodetect: true,
+            root: Mode()
+        )
+    }
+}
+=======
+}
+}
+            aliases: ["text", "txt"],
+    }
+}
+            disableAutodetect: true,
+>>>>>>> theirs

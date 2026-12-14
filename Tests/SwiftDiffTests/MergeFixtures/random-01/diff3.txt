@@ -1,0 +1,21 @@
+<<<<<<< ours
+||||||| base
+            return "Invalid regex in language '\(language)': /\(pattern)/ — \(underlying)"
+        case .invalidGrammar(let language, let reason):
+=======
+            return "Invalid regex in language '\(language)': /\(pattern)/ — \(underlying)"
+        }
+        case .invalidGrammar(let language, let reason):
+>>>>>>> theirs
+            return "Invalid grammar '\(language)': \(reason)"
+<<<<<<< ours
+        case .invalidGrammar(let language, let reason):
+        }
+            return "Invalid grammar '\(language)': \(reason)"
+||||||| base
+        }
+=======
+>>>>>>> theirs
+    }
+
+}

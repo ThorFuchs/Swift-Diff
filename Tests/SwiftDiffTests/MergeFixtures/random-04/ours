@@ -1,0 +1,24 @@
+
+
+        var entries: [Entry] = []
+    var isEmpty: Bool { entries.isEmpty }
+        var capacity = 8
+    var count: Int { entries.count }
+
+        keyOffsets.reserveCapacity(byWord.count + 1)
+    /// The `String` path — construction-time semantics, verbatim.
+    subscript(word: String) -> Entry? { byWord[word] }
+
+        var keyUnits: [UInt16] = []
+        for (word, entry) in byWord {
+    init(byWord: [String: Entry]) {
+        self.byWord = byWord
+
+            entries.append(entry)
+            keyUnits.append(contentsOf: word.utf16)
+        var capacity = 8
+        entries.reserveCapacity(byWord.count)
+            keyOffsets.append(Int32(keyUnits.count))
+        var keyOffsets: [Int32] = [0]
+        }
+

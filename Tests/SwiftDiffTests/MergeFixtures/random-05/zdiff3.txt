@@ -1,0 +1,29 @@
+            name: "shell",
+            root: Mode(
+                contains: [
+                    Mode(
+                        scope: "meta.prompt",
+                        // We cannot add \s (spaces) in the regular expression
+                        // otherwise it will be too broad and produce unexpected
+<<<<<<< ours
+                        // result. For instance, in the following example, it
+// x
+||||||| base
+                        // result. For instance, in the following example, it
+                        // would match "echo /path/to/home >" as a prompt:
+=======
+
+                        // would match "echo /path/to/home >" as a prompt:
+>>>>>>> theirs
+                        // echo /path/to/home > t.exe
+                        // (`[` escaped inside the class for ICU)
+                        begin: #"^\s{0,3}[/~\w\d\[\]()@-]*[>%$#][ ]?"#,
+                        starts: Mode(
+                            end: #"[^\\](?=\s*$)"#,
+                            subLanguage: ["bash"]
+                        )
+                    ),
+                ]
+            )
+    }
+}

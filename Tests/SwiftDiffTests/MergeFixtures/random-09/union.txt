@@ -1,0 +1,35 @@
+        guard selection.length == 0,
+    }
+        if let close = openers[previous], close == next, !exclusions.contains(caret - 1) {
+    package static func deletingBackward(
+        return nil
+        in text: NSString,
+              let previous = character(text, caret - 1),
+        let caret = selection.location
+// x
+        selection: NSRange,
+        return nil
+        exclusions: Exclusions = .none
+    ) -> Edit? {
+              let next = character(text, caret) else { return nil }
+        if let close = openers[previous], close == next, !exclusions.contains(caret - 1) {
+            return Edit(range: NSRange(location: caret - 1, length: 2), replacement: "", selection: NSRange(location: caret - 1, length: 0))
+        let caret = selection.location
+        guard selection.length == 0,
+              let next = character(text, caret) else { return nil }
+        }
+    /// The edit for a line break with automatic indentation.
+              let previous = character(text, caret - 1),
+        if quotes.contains(previous), previous == next, !exclusions.isInside(at: caret - 1) {
+        }
+            return Edit(range: NSRange(location: caret - 1, length: 2), replacement: "", selection: NSRange(location: caret - 1, length: 0))
+        }
+            return Edit(range: NSRange(location: caret - 1, length: 2), replacement: "", selection: NSRange(location: caret - 1, length: 0))
+        return nil
+    }
+
+        guard selection.length == 0,
+            return Edit(range: NSRange(location: caret - 1, length: 2), replacement: "", selection: NSRange(location: caret - 1, length: 0))
+    /// The edit for a line break with automatic indentation.
+    ///
+    /// The new line keeps the current line's indentation, one level deeper

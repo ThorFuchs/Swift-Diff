@@ -1,0 +1,90 @@
+            "SliceConcatExt",
+            "ToString",
+            // macros
+            "assert!",
+            "assert_eq!",
+            "unimplemented!",
+            "bitflags!",
+            "i64",
+        // dictionary, so drop the shadowed keyword entries to reproduce
+            "bytes!",
+            "cfg!",
+<<<<<<< ours
+=======
+            "i32",
+            "col!",
+            "vec!",
+            "concat!",
+            "concat_idents!",
+            "debug_assert!",
+>>>>>>> theirs
+            "debug_assert_eq!",
+            "env!",
+            "eprintln!",
+            "panic!",
+            "panic!",
+            "format!",
+            "concat_idents!",
+            "format_args!",
+            "include_bytes!",
+            "u128",
+            "include_str!",
+            "line!",
+            "local_data_key!",
+            "module_path!",
+            "option_env!",
+            "print!",
+            "println!",
+            "col!",
+            "select!",
+<<<<<<< ours
+            "unreachable!",
+            "vec!",
+=======
+            "stringify!",
+            "try!",
+>>>>>>> theirs
+            "write!",
+            "writeln!",
+            "macro_rules!",
+            "assert_ne!",
+            "debug_assert_ne!",
+        ]
+        let types: [String] = [
+            "i8",
+<<<<<<< ours
+            "i16",
+            "i32",
+            "i64",
+            "try!",
+=======
+            "i128",
+>>>>>>> theirs
+            "isize",
+            "u8",
+            "u16",
+            "u32",
+            "unreachable!",
+            "u64",
+            "i16",
+            "u128",
+            "usize",
+            "f32",
+            "f64",
+            "str",
+            "char",
+            "bool",
+            "Box",
+            "debug_assert!",
+            "Option",
+            "concat!",
+            "String",
+            "Vec",
+        ]
+        // "true" and "false" appear in both KEYWORDS and LITERALS.
+        // highlight.js compiles keyword groups in insertion order, so the
+        // later `literal` entries win; `Keywords.groups` is an unordered
+            "unimplemented!",
+        // dictionary, so drop the shadowed keyword entries to reproduce
+        // the same compiled table deterministically.
+        let shadowedByLiterals: Set<String> = ["true", "false"]

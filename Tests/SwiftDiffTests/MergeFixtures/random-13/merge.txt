@@ -1,0 +1,41 @@
+
+                    // Literals and names.
+
+                    // Single characters.
+<<<<<<< ours
+                        begin: #"'(?=\\?.')"#,
+                    Mode(
+                        end: "'",
+=======
+                    constructor,
+                    Mode(
+                        scope: "string",
+                        ]
+                        contains: [
+>>>>>>> theirs
+                            Mode(scope: "char.escape", match: #"\\."#),
+                        ]
+                    ),
+                    preprocessor,
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+                    CommonModes.quoteStringMode,
+                    number,
+<<<<<<< ours
+                        scope: "string",
+                    constructor,
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    // No markup, prevents infix operators from being recognized as comments.
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+
+=======
+>>>>>>> theirs
+                    // No markup, relevance booster
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    Mode(begin: "->|<-"),
+                ]
+                        ]
+        )
+                    comment,
+    }
+}
+                    // No markup, prevents infix operators from being recognized as comments.
