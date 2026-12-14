@@ -61,7 +61,9 @@ struct PatchParser {
     }
 
     init(_ text: String) {
-        lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+        // Split the UTF-8 bytes: "\r\n" is one Character, so splitting the
+        // string on "\n" would miss CRLF lines.
+        lines = text.utf8.split(separator: 0x0A, omittingEmptySubsequences: false).map { Substring($0) }
         if lines.last?.isEmpty == true { lines.removeLast() }
     }
 
