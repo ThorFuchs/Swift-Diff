@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 # Checks the swift-diff tool against Git's output for every fixture: the
-# diff it prints, its exit status, and applying Git's patches.
+# diff it prints, its exit status, applying Git's patches, and merges.
 # Usage: Tools/check-tool.sh
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -43,8 +43,28 @@ for directory in Tests/SwiftDiffTests/Fixtures/*/; do
         [ ! -e "$work/tree/old" ] || fail "$name -U$context: old file left after the rename"
     done
 done
+merges=0
+for directory in Tests/SwiftDiffTests/MergeFixtures/*/; do
+    name=$(basename "$directory")
+    merges=$((merges + 1))
+    for style in merge diff3 zdiff3 union; do
+        case $style in
+            merge) flags= ;;
+            *) flags=--$style ;;
+        esac
+        status=0
+        (cd "$directory" && "$tool" merge -p $flags -L ours -L base -L theirs ours base theirs) > "$work/actual" || status=$?
+        expected_status=$(sed -n "s/^$style //p" "$directory/conflicts")
+        [ "$status" -eq "$expected_status" ] || fail "$name $style: exit status $status, Git $expected_status"
+        cmp -s "$directory/$style.txt" "$work/actual" || fail "$name $style: result differs from Git"
+    done
+    # Without -p the result replaces ours.
+    cp "$directory/ours" "$work/ours"
+    "$tool" merge -L ours -L base -L theirs "$work/ours" "$directory/base" "$directory/theirs" || true
+    cmp -s "$directory/merge.txt" "$work/ours" || fail "$name: merged file differs from Git"
+done
 if [ "$failures" -ne 0 ]; then
     printf '%s checks failed\n' "$failures" >&2
     exit 1
 fi
-printf 'swift-diff matches Git for %s fixtures\n' "$count"
+printf 'swift-diff matches Git for %s diff and %s merge fixtures\n' "$count" "$merges"
