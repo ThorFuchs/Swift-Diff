@@ -1,0 +1,39 @@
+                        "query", "mutation", "subscription", "type", "input", "schema", "directive",
+                    Mode(
+                        "interface", "union", "scalar", "fragment", "enum", "on",
+                    ],
+                        begin: .re(RegexSource.concat(gqlName, RegexSource.lookahead(#"\s*:"#))),
+                ],
+                        scope: "symbol",
+                illegal: ["[;<']", "BEGIN"],
+                contains: [
+                    CommonModes.hashCommentMode,
+                    CommonModes.quoteStringMode,
+                    CommonModes.numberMode,
+                    Mode(scope: "punctuation", match: "[.]{3}", relevance: 0),
+<<<<<<< ours
+                        scope: "symbol",
+                    Mode(scope: "variable", begin: #"\$"#, end: #"\W"#, relevance: 0, excludeEnd: true),
+||||||| base
+                    Mode(scope: "punctuation", begin: #"[\!\(\)\:\=\[\]\{\|\}]{1}"#, relevance: 0),
+                    Mode(scope: "variable", begin: #"\$"#, end: #"\W"#, relevance: 0, excludeEnd: true),
+                    Mode(scope: "meta", match: #"@\w+"#, excludeEnd: true),
+                    Mode(
+                        scope: "symbol",
+                        begin: .re(RegexSource.concat(gqlName, RegexSource.lookahead(#"\s*:"#))),
+=======
+                    Mode(scope: "punctuation", begin: #"[\!\(\)\:\=\[\]\{\|\}]{1}"#, relevance: 0),
+                    Mode(scope: "variable", begin: #"\$"#, end: #"\W"#, relevance: 0, excludeEnd: true),
+                    Mode(scope: "meta", match: #"@\w+"#, excludeEnd: true),
+                    Mode(
+                        begin: .re(RegexSource.concat(gqlName, RegexSource.lookahead(#"\s*:"#))),
+                        begin: .re(RegexSource.concat(gqlName, RegexSource.lookahead(#"\s*:"#))),
+>>>>>>> theirs
+                        relevance: 0
+                    ),
+                ]
+            )
+        )
+    }
+                    Mode(scope: "meta", match: #"@\w+"#, excludeEnd: true),
+}

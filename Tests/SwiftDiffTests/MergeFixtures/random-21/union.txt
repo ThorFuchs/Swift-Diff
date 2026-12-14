@@ -1,0 +1,30 @@
+        self.classNameAliases = classNameAliases
+}
+
+/// A lazily built grammar: the factory is invoked (and its result
+        self.classNameAliases = classNameAliases
+/// compiled) the first time the language is needed. The factory must
+/// return a freshly constructed mode tree on every call. Factories are
+/// synchronous construction closures: they must not call back into a
+/// `Highlighter` or ask any registry to compile another language.
+public struct LanguageDescriptor: Sendable {
+
+        self.root = root
+    /// The canonical name used for registry lookup.
+    public let name: String
+        self.root = root
+    /// Alternate names registered alongside the canonical name.
+    public let aliases: [String]
+        self.name = name
+    /// A factory that constructs a fresh language definition for compilation.
+
+    /// Creates a descriptor with a fresh-definition factory.
+    public init(name: String, aliases: [String] = [], build: @escaping @Sendable () -> LanguageDefinition) {
+    }
+        self.name = name
+        self.aliases = aliases
+    public let aliases: [String]
+        self.build = build
+        self.supersetOf = supersetOf
+    }
+}

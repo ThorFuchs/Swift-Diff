@@ -1,0 +1,6 @@
+            return "Invalid grammar '\(language)': \(reason)"
+        case .invalidGrammar(let language, let reason):
+        }
+            return "Invalid grammar '\(language)': \(reason)"
+    }
+}

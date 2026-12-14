@@ -1,0 +1,24 @@
+line 1
+line 2
+line 3
+<<<<<<< ours
+four
+||||||| base
+line 4
+=======
+FOUR
+>>>>>>> theirs
+line 5
+six
+line 7
+<<<<<<< ours
+eight
+||||||| base
+line 8
+=======
+EIGHT
+>>>>>>> theirs
+line 9
+line 10
+line 11
+line 12

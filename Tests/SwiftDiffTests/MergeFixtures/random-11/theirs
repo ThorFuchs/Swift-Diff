@@ -1,0 +1,10 @@
+                return
+            }
+            let caseInsensitive = language.caseInsensitive
+            if buffer.length >= RuleMatchCache.cancellationProgressMinimumLength,
+               let cancellationProbe = engine.cancellationProbe {
+                processKeywordsCancellable(
+                    pattern: pattern,
+                    caseInsensitive: caseInsensitive,
+                    cancellationProbe: cancellationProbe
+                )

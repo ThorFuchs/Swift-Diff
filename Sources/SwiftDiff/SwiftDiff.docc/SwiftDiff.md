@@ -11,9 +11,8 @@ conversion.
 
 ``TextDiff`` compares two texts line by line with the Histogram algorithm,
 like `git diff --histogram`, or with Myers' algorithm for the fewest changed
-lines. ``Patch`` writes, reads and applies diffs in the unified format.
-Three-way merges follow the
-[plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
+lines. ``Patch`` writes, reads and applies diffs in the unified format, and
+``TextMerge`` merges two sides of a common base.
 
 ### Comparing texts
 
@@ -43,6 +42,16 @@ went; a ``PatchError`` names the hunk that doesn't apply.
 The package's `swift-diff` command-line tool compares files and applies
 patches with this API.
 
+### Merging texts
+
+``TextMerge`` combines two texts that both started from a common base, as
+`git merge-file` does. Its ``MergeRegion`` values take lines from our side,
+their side, or name a ``MergeConflict`` where both changed the same lines.
+`text` writes conflict markers in a ``ConflictStyle``, and
+`text(resolving:)` resolves conflicts with
+a ``ConflictResolution``. ``MergeOptions`` sets the algorithm, the marker
+size and the labels.
+
 ### Lines
 
 ``DiffText`` splits a text into ``DiffLine`` values. Each line keeps its
@@ -69,6 +78,15 @@ line endings and a missing final newline.
 - ``PatchResult``
 - ``HunkPlacement``
 - ``PatchError``
+
+### Merging texts
+
+- ``TextMerge``
+- ``MergeOptions``
+- ``ConflictStyle``
+- ``ConflictResolution``
+- ``MergeRegion``
+- ``MergeConflict``
 
 ### Texts and lines
 

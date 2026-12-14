@@ -1,0 +1,6 @@
+            aliases: ["text", "txt"],
+            disableAutodetect: true,
+            root: Mode()
+        )
+    }
+}

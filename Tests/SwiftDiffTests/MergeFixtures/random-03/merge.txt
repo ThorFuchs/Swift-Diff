@@ -1,0 +1,10 @@
+<<<<<<< ours
+        )
+=======
+}
+}
+            aliases: ["text", "txt"],
+    }
+}
+>>>>>>> theirs
+            disableAutodetect: true,

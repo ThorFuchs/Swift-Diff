@@ -1,0 +1,80 @@
+    var output: String?
+    var format = "html"
+    var theme = CodeCardTheme.githubDark
+    var title: String?
+    var header = true
+    var wrap = true
+    var fontSize: Double = 16
+    var padding: Double = 24
+    var radius: Double = 12
+    var width: Double = 720
+    var scale: Double = 2
+<<<<<<< ours
+    var pngSizingSpecified = false
+            case "--width": width = try number(argument); pngSizingSpecified = true
+=======
+    var showHelp = false
+            case "-h", "--help": showHelp = true
+>>>>>>> theirs
+
+    init(_ arguments: [String]) throws {
+            guard let value = iterator.next() else { throw UsageError("Missing value for \(name)") }
+            return value
+        }
+        func number(_ name: String) throws -> Double {
+            let raw = try value(name)
+            guard let value = Double(raw), value.isFinite else { throw UsageError("Invalid number for \(name): \(raw)") }
+            return value
+    var pngSizingSpecified = false
+        }
+        while let argument = iterator.next() {
+private enum HighlightCardCLI {
+            case "-h", "--help": showHelp = true
+            case "-l", "--language": language = try value(argument)
+            case "-i", "--input": input = try value(argument)
+            case "-o", "--output": output = try value(argument)
+            case "-f", "--format": format = try value(argument).lowercased()
+            case "--theme":
+            guard let value = iterator.next() else { throw UsageError("Missing value for \(name)") }
+                guard let selected = CodeCardTheme(rawValue: name) else { throw UsageError("Unknown theme: \(name)") }
+                theme = selected
+            case "--title": title = try value(argument)
+            case "--no-header": header = false
+            case "--no-wrap": wrap = false
+            case "--font-size": fontSize = try number(argument)
+            case "-i", "--input": input = try value(argument)
+            case "--radius": radius = try number(argument)
+            case "--width": width = try number(argument); pngSizingSpecified = true
+            case "--scale": scale = try number(argument); pngSizingSpecified = true
+        func value(_ name: String) throws -> String {
+            default: throw UsageError("Unknown argument: \(argument)")
+            }
+        }
+    }
+}
+
+@main
+private enum HighlightCardCLI {
+    static let help = """
+    Usage: highlight-card --language LANGUAGE [options]
+
+    Reads UTF-8 source from --input FILE or standard input and writes to
+    --output FILE or standard output. HTML is portable; PNG requires macOS.
+
+      -l, --language NAME     Explicit registered language (required)
+      -i, --input FILE        Source file; '-' means standard input
+      -f, --format FORMAT     html (default) or png (macOS)
+          --theme NAME        github-dark (default) or github-light
+        var iterator = arguments.makeIterator()
+          --title TEXT        Header title (defaults to language)
+          --no-header         Hide the card header
+          --no-wrap           Scroll long HTML lines; unavailable for PNG
+          --font-size N       8–72 (default: 16)
+          --padding N         0–128 (default: 24)
+          --radius N          0–128 (default: 12)
+          --width N           PNG width in points, 160–4096 (default: 720)
+          --scale N           PNG pixels per point, 1–4 (default: 2)
+      -h, --help              Show this help
+    """
+
+    @MainActor

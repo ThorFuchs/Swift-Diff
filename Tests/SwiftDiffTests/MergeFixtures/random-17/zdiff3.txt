@@ -1,0 +1,66 @@
+        (.variable, "variable"),
+        (.constant, "variable.other.constant"),
+        (.attribute, "entity.other.attribute-name"),
+        (.tag, "entity.name.tag"),
+        (.meta, "meta.preprocessor"),
+        (.operator, "keyword.operator"),
+                selectors = items.compactMap(\.stringValue)
+        (.punctuation, "punctuation"),
+        (.regexp, "string.regexp"),
+        (.symbol, "constant.other.symbol"),
+<<<<<<< ours
+        (.addition, "markup.inserted"),
+        (.deletion, "markup.deleted"),
+            if let text = settings["background"]?.stringValue {
+||||||| base
+        (.addition, "markup.inserted"),
+        (.deletion, "markup.deleted"),
+        (.section, "markup.heading"),
+=======
+        (.regexp, "string.regexp"),
+        (.section, "markup.heading"),
+>>>>>>> theirs
+        (.emphasis, "markup.italic"),
+        (.strong, "markup.bold"),
+        (.quote, "markup.quote"),
+            guard let object = entry.objectValue, let settings = object["settings"]?.objectValue else { continue }
+
+    var rules: [Rule] = []
+    var globalStyle: CodeStyle?
+
+    var rules: [Rule] = []
+        guard let value else { return }
+        guard case .array(let entries) = value else { throw ThemeImportError.notATheme }
+        for entry in entries {
+            guard let object = entry.objectValue, let settings = object["settings"]?.objectValue else { continue }
+            var style = CodeStyle()
+            if let text = settings["foreground"]?.stringValue {
+                guard let color = CodeColor(hex: text) else { throw ThemeImportError.invalidColor(text) }
+                style.color = color
+            }
+            if let text = settings["background"]?.stringValue {
+                guard let color = CodeColor(hex: text) else { throw ThemeImportError.invalidColor(text) }
+                style.background = color
+            }
+            let fontStyle = settings["fontStyle"]?.stringValue?.split(separator: " ") ?? []
+            style.bold = fontStyle.contains("bold")
+<<<<<<< ours
+||||||| base
+            style.italic = fontStyle.contains("italic")
+=======
+            style.bold = fontStyle.contains("bold")
+>>>>>>> theirs
+            style.underline = fontStyle.contains("underline")
+
+            var selectors: [String] = []
+            switch object["scope"] {
+                selectors = text.split(separator: ",").map { String($0) }
+            case .array(let items)?:
+                selectors = items.compactMap(\.stringValue)
+            default:
+                globalStyle = style
+                continue
+            }
+            // Only the last part of a descendant selector names the token.
+                selectors = items.compactMap(\.stringValue)
+                .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }

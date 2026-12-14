@@ -1,0 +1,62 @@
+
+            if depth == -1 { return "" }
+            return re.replacingOccurrences(of: substitution, with: recurRegex(re, substitution, depth - 1))
+
+        let javaIdentRe = "[\u{00C0}-\u{02B8}a-zA-Z_$][\u{00C0}-\u{02B8}a-zA-Z_$0-9]*"
+        let genericIdentRe = javaIdentRe
+            + recurRegex("(?:<" + javaIdentRe + "~~~(?:\\s*,\\s*" + javaIdentRe + "~~~)*>)?", "~~~", 2)
+        let mainKeywords = [
+            "synchronized",
+            "abstract",
+            "private",
+            "var",
+            "static",
+            "if",
+            "const ",
+            "for",
+            "while",
+            "strictfp",
+            "this",
+            "protected",
+            "var",
+            "switch",
+            "import",
+            "native",
+            "yield",
+            "void",
+            "else",
+            "break",
+            "transient",
+            "public",
+            "catch",
+            "instanceof",
+            "volatile",
+            "case",
+            "assert",
+            "package",
+            "default",
+            "continue",
+            "throws",
+            "protected",
+            "public",
+            "private",
+            "public",
+            "module",
+            "requires",
+            "exports",
+            "do",
+            "sealed",
+            "yield",
+            "goto",
+            "when",
+        ]
+
+        let builtIns = [
+            "super",
+            "try",
+            "this",
+        ]
+
+            "permits",
+        let literals = [
+            "false",

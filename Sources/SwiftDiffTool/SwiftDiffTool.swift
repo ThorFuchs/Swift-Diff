@@ -19,6 +19,7 @@ struct SwiftDiffTool {
 
         USAGE: swift-diff [<options>] <old> <new>
                swift-diff apply [<options>] [<patch>]
+               swift-diff merge [<options>] <ours> <base> <theirs>
 
         Compare two files and print a unified diff. Exits with 0 when the
         files are equal, 1 when they differ and 2 on errors. Use - to read a
@@ -37,6 +38,20 @@ struct SwiftDiffTool {
           --fuzz <n>              Let hunks ignore <n> context lines at each end (default 0).
           --check                 Only check that the patch applies.
 
+        merge: merge the changes from <base> to <theirs> into <ours>, like
+        git merge-file. Writes the result to <ours>, with conflict markers
+        where both sides changed the same lines. Exits with the number of
+        conflicts (at most 127), or 255 on errors.
+
+          -p, --stdout            Print the result instead of writing <ours>.
+          --diff3                 Show the base lines in conflicts.
+          --zdiff3                Like --diff3, without lines both sides share.
+          --ours, --theirs        Resolve conflicts with one side.
+          --union                 Resolve conflicts with both sides, ours first.
+          -L <label>              Label ours, then base, then theirs (default: the paths).
+          --marker-size <n>       Conflict marker length (default 7).
+          --histogram, --myers    The algorithm, as for comparing.
+
           -h, --help              Show this help.
           --version               Show the version.
 
@@ -48,6 +63,16 @@ struct SwiftDiffTool {
             if arguments.first == "apply" {
                 arguments.removeFirst()
                 exit(try apply(arguments))
+            }
+            if arguments.first == "merge" {
+                arguments.removeFirst()
+                do {
+                    exit(try merge(arguments))
+                } catch var error as ToolError {
+                    // Statuses up to 127 count conflicts.
+                    error.status = 255
+                    throw error
+                }
             }
             exit(try compare(arguments))
         } catch let error as ToolError {
@@ -112,6 +137,80 @@ struct SwiftDiffTool {
         if diff.isEmpty { return 0 }
         write(diff.unifiedDiff(oldName: oldName, newName: newName, includesFunctionNames: includesFunctionNames))
         return 1
+    }
+
+    // MARK: Merge
+
+    static func merge(_ arguments: [String]) throws -> Int32 {
+        var options = MergeOptions()
+        var resolution = ConflictResolution.markers
+        var printsResult = false
+        var labels: [String] = []
+        var paths: [String] = []
+        var reader = ArgumentReader(arguments)
+        while let argument = reader.next() {
+            if reader.isAfterSeparator {
+                paths.append(argument)
+                continue
+            }
+            switch argument {
+            case "-h", "--help":
+                print(usage, terminator: "")
+                return 0
+            case "-p", "--stdout":
+                printsResult = true
+            case "-q", "--quiet":
+                break
+            case "--diff3":
+                options.style = .diff3
+            case "--zdiff3":
+                options.style = .zealousDiff3
+            case "--ours":
+                resolution = .ours
+            case "--theirs":
+                resolution = .theirs
+            case "--union":
+                resolution = .union
+            case "--histogram":
+                options.algorithm = .histogram
+            case "--myers", "--minimal":
+                options.algorithm = .myers
+            case "-L":
+                labels.append(try reader.value(for: argument))
+            case "--marker-size":
+                options.markerSize = try reader.number(for: argument)
+            default:
+                if let value = reader.attachedValue(argument, short: nil, long: "--marker-size") {
+                    options.markerSize = try ArgumentReader.number(value, for: "--marker-size")
+                } else if argument.hasPrefix("-") && argument != "-" {
+                    throw ToolError.usage("unknown option \(argument)")
+                } else {
+                    paths.append(argument)
+                }
+            }
+        }
+        guard paths.count == 3 else {
+            throw ToolError.usage("expected the files ours, base and theirs")
+        }
+        guard labels.count <= 3 else {
+            throw ToolError.usage("expected at most three labels")
+        }
+        options.oursLabel = labels.count > 0 ? labels[0] : paths[0]
+        options.baseLabel = labels.count > 1 ? labels[1] : paths[1]
+        options.theirsLabel = labels.count > 2 ? labels[2] : paths[2]
+        let data = try paths.map(read)
+        if data.contains(where: { $0.contains(0) }) {
+            throw ToolError.failure("can't merge binary files")
+        }
+        let texts = try zip(data, paths).map { try text($0, path: $1) }
+        let merge = TextMerge(base: texts[1], ours: texts[0], theirs: texts[2], options: options)
+        let result = merge.text(resolving: resolution)
+        if printsResult || paths[0] == "-" {
+            write(result)
+        } else {
+            try save(result, to: paths[0])
+        }
+        return resolution == .markers ? Int32(min(merge.conflicts.count, 127)) : 0
     }
 
     // MARK: Apply

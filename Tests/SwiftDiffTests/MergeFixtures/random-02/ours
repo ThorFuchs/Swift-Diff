@@ -1,0 +1,11 @@
+        // const modes = css.MODES(hljs) — each mode created once, shared.
+        let important = CssShared.important
+        let functionDispatch = CssShared.functionDispatch
+        let attributeSelectorMode = CssShared.attributeSelectorMode
+        let cssNumberMode = CssShared.cssNumberMode
+        let cssVariable = CssShared.cssVariable
+        let cLineCommentMode = CommonModes.cLineCommentMode
+        let cBlockCommentMode = CommonModes.cBlockCommentMode
+
+        let atModifiers = "and or not only"
+        let identRe = #"[\w-]+"# // yes, Less identifiers may begin with a digit

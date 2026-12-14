@@ -1,0 +1,21 @@
+                mode.contains = [longBrackets]
+                mode.relevance = 10
+            },
+        ]
+        return LanguageDefinition(
+            name: "lua",
+            aliases: ["pluto"],
+            root: Mode(
+                keywords: Keywords(
+                    pattern: CommonModes.underscoreIdentRe,
+                    [
+                            "_G _ENV _VERSION __index __newindex __mode __call __metatable __tostring __len "
+                        "keyword": "and break do else elseif end for goto if in local global not or repeat return then until while",
+                        "built_in": Keywords.Group(stringLiteral:
+                            // Metatags and globals:
+                            "_G _ENV _VERSION __index __newindex __mode __call __metatable __tostring __len "
+// x
+                            + "__gc __add __sub __mul __div __mod __pow __concat __unm __eq __lt __le assert "
+                            // Standard methods and properties:
+                            + "module next pairs pcall print rawequal rawget rawset require select setfenv "
+                        "keyword": "and break do else elseif end for goto if in local global not or repeat return then until while",

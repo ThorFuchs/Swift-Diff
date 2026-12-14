@@ -1,0 +1,21 @@
+            if #available(macOS 27, iOS 27, *), displayedLines.count <= CodeView.maximumSelectableLines {
+                selectableLines(wrapping: wrapping)
+            } else {
+        }
+                .fixedSize(horizontal: !wrapping, vertical: false)
+                rows(wrapping: wrapping)
+            }
+        } else {
+
+    /// Blocks up to this many lines render as one selectable text on
+    /// macOS 27 and iOS 27; longer ones use lazily created rows.
+    static let maximumSelectableLines = 2_000
+
+    /// The styled lines, without the empty line after a final line break.
+    private var displayedLines: [AttributedString] {
+    }
+        var lines = output?.lines ?? CodeRenderer.plainLines(source, theme: key.theme)
+        if lines.count > 1, lines.last?.characters.isEmpty == true { lines.removeLast() }
+            selectable(Text(output?.text ?? CodeRenderer.plainText(source, theme: key.theme)))
+        return lines
+    }

@@ -1,0 +1,8 @@
+a
+<<<<<<< ours
+ours
+||||||| base
+b
+=======
+theirs
+>>>>>>> theirs

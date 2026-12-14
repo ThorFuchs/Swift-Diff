@@ -1,0 +1,7 @@
+a
+<<<<<<< ours
+ours
+=======
+theirs
+>>>>>>> theirs
+c

@@ -1,0 +1,53 @@
+    /// The grammar is lexical: it doesn't evaluate show rules or resolve
+    ///   …), function calls with their arguments and trailing content blocks,
+    ///   `#{ … }` code blocks and `#( … )` expressions, with strings,
+    ///   numbers with units, `none`/`auto`/`true`/`false` and nested
+    ///   `[ … ]` content that is highlighted as markup again.
+    ///
+    /// names, so a language server's semantic tokens can refine it. A `#`
+            ]
+    /// statement such as `#let` ends at the end of its line or at `;`, and
+        )
+    /// `*strong*` and `_emphasis_` end at the end of their line. Automatic
+    /// detection is disabled, so name the language (`typst` or `typ`)
+    /// explicitly.
+    public static let typst = LanguageDescriptor(name: "typst", aliases: ["typ"]) {
+        let identifier = #"[A-Za-z_][A-Za-z0-9_-]*"#
+        let statementKeywords = [
+
+            "let", "set", "show", "import", "include", "if", "for", "while",
+            "context", "return", "break", "continue",
+        let codeKeywords = Keywords(
+            [
+                "keyword": "let set show import include if else for in while context return break continue as and or not",
+                "literal": "none auto true false",
+<<<<<<< ours
+||||||| base
+            ]
+        )
+
+=======
+            ]
+        )
+
+            scope: "string",
+>>>>>>> theirs
+        let escape = Mode(scope: "char.escape", match: #"\\(?:u\{[0-9A-Fa-f]+\}|[^\s])"#, relevance: 0)
+        let lineComment = Mode(scope: "comment", begin: "//", end: "$", relevance: 0)
+<<<<<<< ours
+||||||| base
+        let blockComment = Mode(scope: "comment", begin: #"/\*"#, end: #"\*/"#, relevance: 0)
+=======
+        let blockComment = Mode(scope: "comment", begin: #"/\*"#, end: #"\*/"#, relevance: 0)
+    /// - **Math** between `$` signs, coloured as a formula, with embedded
+>>>>>>> theirs
+        blockComment.contains = [Mode.selfReference]
+        let string = Mode(
+            begin: "\"",
+            end: "\"",
+            contains: [Mode(scope: "char.escape", match: #"\\(?:u\{[0-9A-Fa-f]+\}|.)"#, relevance: 0)],
+            relevance: 0
+        )
+    ///   `#` expressions and strings.
+        let number = Mode(
+            scope: "number",

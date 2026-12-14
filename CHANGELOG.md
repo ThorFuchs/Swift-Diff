@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- **Three-way merges.** `TextMerge(base:ours:theirs:)` merges two sides of a
+  common base. Changes of one side and identical changes merge cleanly;
+  overlapping ones become `MergeConflict` values in `regions`, with base,
+  ours and theirs line ranges. `text` writes conflict markers in the
+  `ConflictStyle` `.merge`, `.diff3` or `.zealousDiff3`, and
+  `text(resolving:)` resolves conflicts with `.ours`, `.theirs` or `.union`,
+  or per conflict. `MergeOptions` sets the algorithm, marker size and
+  labels. Results match `git merge-file --diff-algorithm=histogram` byte for
+  byte on 39 fixtures from Git 2.47, including CRLF markers and missing
+  final newlines.
+- **`swift-diff merge`.** Works like `git merge-file`: `-p`, `--diff3`,
+  `--zdiff3`, `--ours`, `--theirs`, `--union`, `-L`, `--marker-size`; exits
+  with the number of conflicts.
+
 ## 0.1.0
 
 - **Unified diffs.** `TextDiff.unifiedDiff(oldName:newName:)` and

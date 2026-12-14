@@ -1,0 +1,35 @@
+
+                    // Literals and names.
+
+                    // Single characters.
+                        begin: #"'(?=\\?.')"#,
+                    Mode(
+                        end: "'",
+                    constructor,
+                    Mode(
+                        scope: "string",
+                        ]
+                        contains: [
+                            Mode(scope: "char.escape", match: #"\\."#),
+                        ]
+                    ),
+                    preprocessor,
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+                    CommonModes.quoteStringMode,
+                    number,
+                        scope: "string",
+                    constructor,
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    // No markup, prevents infix operators from being recognized as comments.
+                    Mode(begin: .re("(?!-)\(symbol)--+|--+(?!-)\(symbol)")),
+
+                    // No markup, relevance booster
+                    { let m = CommonModes.titleMode; m.begin = #"^[_a-z][\w']*"#; return m }(),
+                    Mode(begin: "->|<-"),
+                ]
+                        ]
+        )
+                    comment,
+    }
+}
+                    // No markup, prevents infix operators from being recognized as comments.

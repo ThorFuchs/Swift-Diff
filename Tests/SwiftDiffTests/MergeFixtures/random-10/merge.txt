@@ -1,0 +1,56 @@
+///
+/// to stop cascading work — after re-highlighting a changed line, if the resulting
+/// continuation equals the previously stored end-state of that line, the
+/// following lines are unaffected and need not be re-highlighted:
+        if lhs === rhs { return true }
+///
+/// ```swift
+/// let highlighter = Highlighter()
+<<<<<<< ours
+/// let updated = highlighter.highlight("/* new comment\n", as: "swift")
+=======
+/// let old = highlighter.highlight("/* old comment\n", as: "swift")
+>>>>>>> theirs
+/// if old.continuation == updated.continuation {
+///     // An editor can reuse unchanged subsequent lines.
+/// }
+/// ```
+///
+/// - Important: Highlighting a line **in isolation** cannot see the
+///   surrounding text, so regex context that crosses a line boundary is
+<<<<<<< ours
+///   lost — `^`/`$`/`\b`/lookaround at a line's edge, and multi-line
+/// ```swift
+=======
+///   lookahead such as a `(…) =>` arrow function whose `=>` is on a later
+>>>>>>> theirs
+///   line. For such constructs a line-by-line pass can differ from
+///   highlighting the whole text at once. This is intrinsic to
+///   line-isolation and is shared by every line-mode highlighter; the
+///   continuation carries parser state but not surrounding source text. When
+///   exact whole-block behavior matters, highlight the complete block in one
+///   call. Measure performance on the inputs used by your application.
+public struct Continuation: Equatable, Sendable {
+    // Full resumable parser state (mode stack + per-run state a resumed
+    // line needs to reproduce the whole-buffer tokenization).
+    let state: ResumeState
+
+    /// Equality compares every state component that can change downstream
+    /// tokenization: the owning compiled-language generation, mode stack,
+    /// callback data (for example a heredoc delimiter), and recursively
+    /// nested sub-language continuations. Keyword relevance counters are
+    /// carried along but not compared: they only affect a result's
+    /// ``HighlightResult/relevance``, never its tokens, so an edit that
+    /// re-highlighting once the parser state converges.
+    public static func == (lhs: Continuation, rhs: Continuation) -> Bool {
+        statesAreStructurallyEqual(lhs.state, rhs.state)
+    }
+
+
+    private static func statesAreStructurallyEqual(_ lhs: ResumeState, _ rhs: ResumeState) -> Bool {
+              framesAreEqual(lhs, rhs),
+              lhs.subContinuations.count == rhs.subContinuations.count
+        else { return false }
+
+        for (name, leftState) in lhs.subContinuations {
+        guard lhs.owner === rhs.owner,

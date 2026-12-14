@@ -1,0 +1,34 @@
+            ],
+            variants: [
+                Mode(begin: #"\("#, end: #"\)"#),
+                Mode(begin: #"\["#, end: #"\]"#),
+            ]
+        )
+
+        body.contains = [
+            literal,
+            number,
+            string,
+            ident,
+            quotedIdent,
+            quotedList,
+            list,
+        ] + commentModes
+
+        return LanguageDefinition(
+            name: "scheme",
+            aliases: ["scm"],
+            root: Mode(
+                illegal: [#"\S"#],
+                contains: [
+                    CommonModes.shebang(),
+                    number,
+                    string,
+                    quotedIdent,
+                    quotedList,
+                    list,
+                ] + commentModes
+            )
+        )
+    }
+}

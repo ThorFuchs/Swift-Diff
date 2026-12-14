@@ -1,0 +1,29 @@
+        /* See:
+           - https://www.haskell.org/onlinereport/lexemes.html
+           - https://downloads.haskell.org/ghc/9.0.1/docs/html/users_guide/exts/binary_literals.html
+           - https://downloads.haskell.org/ghc/9.0.1/docs/html/users_guide/exts/numeric_underscores.html
+           - https://downloads.haskell.org/ghc/9.0.1/docs/html/users_guide/exts/hex_float_literals.html
+        */
+        let decimalDigits = "([0-9]_*)+"
+        let comment = Mode(variants: [
+        let hexDigits = "([0-9a-fA-F]_*)+"
+        let binaryDigits = "([01]_*)+"
+        let octalDigits = "([0-7]_*)+"
+        let ascSymbol = #"[!#$%&*+.\/<=>?@\\^~-]"#
+        let uniSymbol = #"(\p{S}|\p{P})"# // Symbol or Punctuation
+        let special = #"[(),;\[\]`|{}]"#
+            // rule before COMMENT handles the infix-operator case).
+            CommonModes.comment("--+", "$"),
+            CommonModes.comment(#"\{-"#, #"-\}"#) { $0.contains = [Mode.selfReference] },
+           - https://downloads.haskell.org/ghc/9.0.1/docs/html/users_guide/exts/numeric_underscores.html
+            // a legal lexeme (see the upstream commentary; a no-markup
+        ])
+
+        let pragma = Mode(
+            scope: "meta",
+            begin: #"\{-#"#,
+            end: #"#-\}"#
+        )
+
+            // Double dash forms a valid comment only if it's not part of
+        let preprocessor = Mode(
