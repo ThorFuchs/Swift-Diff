@@ -47,8 +47,8 @@ patches with this API.
 ``TextMerge`` combines two texts that both started from a common base, as
 `git merge-file` does. Its ``MergeRegion`` values take lines from our side,
 their side, or name a ``MergeConflict`` where both changed the same lines.
-``TextMerge/text`` writes conflict markers in a ``ConflictStyle``, and
-``TextMerge/text(resolving:)-(ConflictResolution)`` resolves conflicts with
+`text` writes conflict markers in a ``ConflictStyle``, and
+`text(resolving:)` resolves conflicts with
 a ``ConflictResolution``. ``MergeOptions`` sets the algorithm, the marker
 size and the labels.
 
