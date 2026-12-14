@@ -4,9 +4,9 @@ Compare texts in Swift and show the differences. Built for
 [CodeDocs](https://github.com/ThorFuchs/CodeDocs), usable by any app on
 macOS, iOS and Linux.
 
-> **Status:** early. Line splitting works; line diffs, the unified format,
-> patches, three-way merges, highlighted diffs and editor views follow the
-> [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
+> **Status:** early. Line diffs work and match `git diff --histogram`; the
+> unified format, patches, three-way merges, highlighted diffs and editor
+> views follow the [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
 
 Swift-Diff works in UTF-16 offsets and `NSRange`s, like
 [Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight) and
@@ -30,12 +30,32 @@ it.
 ```swift
 import SwiftDiff
 
-let text = DiffText("first\r\nsecond\nthird")
-text.lines.count               // 3
-text.lines[0].terminator       // .crlf
-text.content(ofLine: 1)        // "second"
-text.endsWithTerminator        // false
+let diff = TextDiff(old: "a\nb\nc\n", new: "a\nB\nc\nd\n")
+diff.changedOldLines        // [1]
+diff.changedNewLines        // [1, 3]
+for hunk in diff.hunks {
+    for change in hunk.changes {
+        switch change.kind {
+        case .context:  print("  " + diff.old.content(ofLine: change.oldLine!))
+        case .deleted:  print("- " + diff.old.content(ofLine: change.oldLine!))
+        case .inserted: print("+ " + diff.new.content(ofLine: change.newLine!))
+        }
+    }
+}
 ```
+
+The default algorithm is Histogram, as in `git diff --histogram`: it anchors
+on rare lines and gives diffs that are easier to read. `DiffOptions(algorithm:
+.myers)` finds the fewest changed lines instead, as `git diff --minimal`
+does. Lines compare by their exact bytes and line endings, like Git, and
+changes are placed where Git places them.
+
+## Testing against Git
+
+`Tests/SwiftDiffTests/Fixtures` holds pairs of texts with Git's output for
+them. `Tools/generate-fixtures.py` regenerates that output; the tests check
+that Histogram diffs mark exactly the lines Git marks and that Myers diffs
+are as small as Git's minimal diffs.
 
 ## Requirements
 
