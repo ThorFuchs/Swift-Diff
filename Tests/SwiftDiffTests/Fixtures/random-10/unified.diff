@@ -1,0 +1,40 @@
+diff --git a/old b/new
+index 14941f7..1ade453 100644
+--- a/old
++++ b/new
+@@ -8,6 +8,7 @@ import Foundation
+         print(value)
+         guard let value else { return }
+         return nil
++    case one, two
+         count += 1
+ import Foundation
+ import Foundation
+@@ -19,15 +20,17 @@ import Foundation
+ struct Item {
+         return nil
+     case one, two
+-    @MainActor
+-}
+     var count = 0
+         try await save()
++    @MainActor
++}
+ 
+     case one, two
+ extension Item: Sendable {}
+         guard let value else { return }
+ struct Item {
++import Foundation
++    @MainActor
+     case one, two
+ extension Item: Sendable {}
+ struct Item {
+@@ -38,6 +41,7 @@ import Foundation
+     init() {}
+ 
+         count += 1
++#endif
+ extension Item: Sendable {}
+         return nil
+         print(value)

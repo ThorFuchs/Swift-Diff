@@ -1,0 +1,46 @@
+diff --git a/old b/new
+index a06c803..426a016 100644
+--- a/old
++++ b/new
+@@ -1,33 +1,36 @@
+     func load() {
+     let name: String
+     var count = 0
++#if DEBUG
++    func load() {
++#if DEBUG
++extension Item: Sendable {}
+         try await save()
+ #if DEBUG
+ #if DEBUG
+ #endif
+     let name: String
++    }
+     func load() {
+ // MARK: - Helpers
+     case one, two
+ #endif
+         try await save()
+-enum Kind {
++        try await save()
+     init() {}
+ }
+     func load() {
++    let name: String
+     func load() {
+     }
+ }
+     let name: String
+ enum Kind {
+     var count = 0
+-    }
++// MARK: - Helpers
+     var count = 0
+     func load() {
+     case one, two
+-#if DEBUG
+-    func load() {
+-#if DEBUG
+ import Foundation
+         try await save()
+         return nil

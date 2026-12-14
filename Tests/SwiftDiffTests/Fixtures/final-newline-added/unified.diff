@@ -1,0 +1,9 @@
+diff --git a/old b/new
+index 91896af..fbbee86 100644
+--- a/old
++++ b/new
+@@ -1,2 +1,2 @@
+ alpha
+-beta
+\ No newline at end of file
++beta

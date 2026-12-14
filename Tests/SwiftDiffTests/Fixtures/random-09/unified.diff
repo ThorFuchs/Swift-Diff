@@ -1,0 +1,45 @@
+diff --git a/old b/new
+index 13484ce..d5eb375 100644
+--- a/old
++++ b/new
+@@ -5,29 +5,30 @@ enum Kind {
+     case one, two
+     case one, two
+ enum Kind {
+-
+-        print(value)
+-struct Item {
+ enum Kind {
+-    func load() {
+ enum Kind {
+ #endif
+ #if DEBUG
++
++        print(value)
++struct Item {
+     }
++#if DEBUG
+     let name: String
+ extension Item: Sendable {}
+         guard let value else { return }
+         print(value)
+-// MARK: - Helpers
+     let name: String
+ 
+ #if DEBUG
++#if DEBUG
+ import Foundation
+ // MARK: - Helpers
+ struct Item {
+ // MARK: - Helpers
+     }
+ // MARK: - Helpers
++// MARK: - Helpers
+ #if DEBUG
+ struct Item {
+     @MainActor
+@@ -37,3 +38,4 @@ struct Item {
+     func load() {
+         try await save()
+ 
++    case one, two

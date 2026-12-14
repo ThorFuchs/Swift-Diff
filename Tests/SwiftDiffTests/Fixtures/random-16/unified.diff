@@ -1,0 +1,30 @@
+diff --git a/old b/new
+index cc08c44..0cb7be4 100644
+--- a/old
++++ b/new
+@@ -1,8 +1,6 @@
+     var count = 0
+ import Foundation
+         guard let value else { return }
+-        try await save()
+-        guard let value else { return }
+         return nil
+ struct Item {
+     @MainActor
+@@ -15,7 +13,6 @@ struct Item {
+ import Foundation
+ 
+         count += 1
+-    case one, two
+     }
+         guard let value else { return }
+ struct Item {
+@@ -36,6 +33,8 @@ import Foundation
+         return nil
+ struct Item {
+         count += 1
++        guard let value else { return }
++        try await save()
+ #endif
+     func load() {
+ enum Kind {

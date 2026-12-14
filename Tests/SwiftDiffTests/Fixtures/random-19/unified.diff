@@ -1,0 +1,21 @@
+diff --git a/old b/new
+index 6010788..68b7b75 100644
+--- a/old
++++ b/new
+@@ -1,13 +1,11 @@
+     var count = 0
+-
+-    var count = 0
+-        return nil
+-#if DEBUG
+     case one, two
+ enum Kind {
+     init() {}
+         try await save()
+-import Foundation
++
++    var count = 0
++        return nil
+ // MARK: - Helpers
+         count += 1
+ extension Item: Sendable {}

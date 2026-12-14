@@ -7,9 +7,11 @@ file. This script runs Git on them and writes:
 
 - `histogram.diff`: `git diff --histogram --no-indent-heuristic -U0`
 - `minimal.diff`: `git diff --minimal --no-indent-heuristic -U0`
+- `unified.diff`: `git diff --histogram --no-indent-heuristic -U3`
 
 Run it from the package root after adding or changing a fixture, and commit
-the output. The tests read only the hunk headers. The fixtures were last
+the output. The line diff tests read the hunk headers; the patch tests
+compare the whole output and apply it. The fixtures were last
 generated with the Git version in `Tests/SwiftDiffTests/Fixtures/GIT_VERSION`.
 """
 import pathlib
@@ -17,14 +19,18 @@ import subprocess
 
 root = pathlib.Path(__file__).resolve().parent.parent
 fixtures = root / "Tests" / "SwiftDiffTests" / "Fixtures"
-flags = {"histogram.diff": "--histogram", "minimal.diff": "--minimal"}
+flags = {
+    "histogram.diff": ("--histogram", "-U0"),
+    "minimal.diff": ("--minimal", "-U0"),
+    "unified.diff": ("--histogram", "-U3"),
+}
 
 for directory in sorted(p for p in fixtures.iterdir() if p.is_dir()):
-    for name, flag in flags.items():
+    for name, (algorithm, context) in flags.items():
         result = subprocess.run(
             ["git", "-c", "core.autocrlf=false", "-c", "core.quotepath=false",
-             "diff", "--no-index", "--no-color", "--no-ext-diff", flag,
-             "--no-indent-heuristic", "-U0", "old", "new"],
+             "diff", "--no-index", "--no-color", "--no-ext-diff", algorithm,
+             "--no-indent-heuristic", context, "old", "new"],
             cwd=directory, capture_output=True,
         )
         if result.returncode not in (0, 1):

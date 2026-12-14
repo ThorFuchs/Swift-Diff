@@ -1,0 +1,26 @@
+diff --git a/old b/new
+index bdb1419..55ea5ec 100644
+--- a/old
++++ b/new
+@@ -1,11 +1,9 @@
+ extension Item: Sendable {}
+-#if DEBUG
+ 
+     case one, two
+-    var count = 0
+ }
+ // MARK: - Helpers
+-    let name: String
++    func load() {
+         try await save()
+         guard let value else { return }
+         return nil
+@@ -16,7 +14,7 @@ import Foundation
+     @MainActor
+ // MARK: - Helpers
+     @MainActor
+-
++struct Item {
+         print(value)
+         print(value)
+         try await save()

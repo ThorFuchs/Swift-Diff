@@ -1,0 +1,31 @@
+diff --git a/old b/new
+index 8481ac4..e33d2a4 100644
+--- a/old
++++ b/new
+@@ -1,6 +1,5 @@
+         guard let value else { return }
+ #if DEBUG
+-        try await save()
+ #if DEBUG
+ }
+         print(value)
+@@ -12,6 +11,9 @@
+ #endif
+     init() {}
+ #if DEBUG
++    }
++extension Item: Sendable {}
++extension Item: Sendable {}
+ // MARK: - Helpers
+ #endif
+     var count = 0
+@@ -19,9 +21,6 @@ struct Item {
+ extension Item: Sendable {}
+     init() {}
+ #endif
+-    }
+-extension Item: Sendable {}
+-extension Item: Sendable {}
+         guard let value else { return }
+     }
+     func load() {

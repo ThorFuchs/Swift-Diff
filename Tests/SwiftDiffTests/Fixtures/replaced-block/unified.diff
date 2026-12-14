@@ -1,0 +1,17 @@
+diff --git a/old b/new
+index 956bc52..2059820 100644
+--- a/old
++++ b/new
+@@ -2,10 +2,9 @@
+ 
+ Intro line.
+ 
+-## Old section
++## New section
+ 
+-Text that goes.
+-More text.
++Fresh text.
+ 
+ ## Kept
+ 

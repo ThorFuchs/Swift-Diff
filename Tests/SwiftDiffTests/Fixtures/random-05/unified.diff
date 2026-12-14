@@ -1,0 +1,16 @@
+diff --git a/old b/new
+index aa08274..e9ad2a3 100644
+--- a/old
++++ b/new
+@@ -6,10 +6,9 @@ enum Kind {
+ extension Item: Sendable {}
+     func load() {
+ #if DEBUG
+-enum Kind {
++extension Item: Sendable {}
+ struct Item {
+ #endif
+-enum Kind {
+         count += 1
+ }
+         try await save()
