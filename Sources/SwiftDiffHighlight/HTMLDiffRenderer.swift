@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 internal import Foundation
 public import SwiftHighlight
-public import SwiftHighlightHTML
+internal import SwiftHighlightHTML
 
 /// Renders a ``HighlightedDiff`` as an HTML table, unified or side by side.
 ///
