@@ -1,0 +1,49 @@
+extension Item: Sendable {}
+        count += 1
+    init() {}
+struct Item {
+struct Item {
+    let name: String
+struct Item {
+enum Kind {
+    init() {}
+        guard let value else { return }
+    init() {}
+struct Item {
+        guard let value else { return }
+
+    case one, two
+    init() {}
+        return nil
+import Foundation
+    init() {}
+    let name: String
+        guard let value else { return }
+#endif
+    func load() {
+    let name: String
+        guard let value else { return }
+extension Item: Sendable {}
+        print(value)
+// MARK: - Helpers
+    func load() {
+    @MainActor
+
+#if DEBUG
+}
+    case one, two
+extension Item: Sendable {}
+        try await save()
+// MARK: - Helpers
+    init() {}
+enum Kind {
+}
+extension Item: Sendable {}
+extension Item: Sendable {}
+enum Kind {
+struct Item {
+    init() {}
+struct Item {
+struct Item {
+    let name: String
+    var count = 0

@@ -1,0 +1,36 @@
+        print(value)
+    case one, two
+    }
+enum Kind {
+    func load() {
+import Foundation
+#endif
+        count += 1
+    func load() {
+#if DEBUG
+extension Item: Sendable {}
+extension Item: Sendable {}
+        return nil
+extension Item: Sendable {}
+    func load() {
+        guard let value else { return }
+    init() {}
+        return nil
+        try await save()
+struct Item {
+    let name: String
+    case one, two
+        print(value)
+        try await save()
+enum Kind {
+        try await save()
+    func load() {
+        return nil
+enum Kind {
+        try await save()
+        return nil
+        return nil
+        return nil
+    @MainActor
+
+

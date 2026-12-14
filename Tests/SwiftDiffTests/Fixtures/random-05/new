@@ -1,0 +1,31 @@
+    @MainActor
+enum Kind {
+    var count = 0
+        return nil
+    @MainActor
+extension Item: Sendable {}
+    func load() {
+#if DEBUG
+extension Item: Sendable {}
+struct Item {
+#endif
+        count += 1
+}
+        try await save()
+        print(value)
+
+    func load() {
+    case one, two
+    var count = 0
+
+    case one, two
+        try await save()
+
+#endif
+    case one, two
+    func load() {
+    init() {}
+import Foundation
+        return nil
+    case one, two
+extension Item: Sendable {}

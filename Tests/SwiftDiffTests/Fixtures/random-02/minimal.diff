@@ -1,0 +1,10 @@
+diff --git a/old b/new
+index 8dfaa4d..294f0b9 100644
+--- a/old
++++ b/new
+@@ -45,0 +46 @@ enum Kind {
++extension Item: Sendable {}
+@@ -51,0 +53 @@ extension Item: Sendable {}
++    }
+@@ -58 +59,0 @@ extension Item: Sendable {}
+-

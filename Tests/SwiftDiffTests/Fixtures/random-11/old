@@ -1,0 +1,25 @@
+extension Item: Sendable {}
+#if DEBUG
+
+    case one, two
+    var count = 0
+}
+// MARK: - Helpers
+    let name: String
+        try await save()
+        guard let value else { return }
+        return nil
+    }
+import Foundation
+        try await save()
+    func load() {
+    @MainActor
+// MARK: - Helpers
+    @MainActor
+
+        print(value)
+        print(value)
+        try await save()
+extension Item: Sendable {}
+    case one, two
+    var count = 0

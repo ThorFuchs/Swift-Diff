@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index c48a271..b45154f 100644
+--- a/old
++++ b/new
+@@ -9 +9 @@ import Foundation
+-    func load() {
++    var count = 0
+@@ -30 +30 @@ enum Kind {
+-        try await save()
++        return nil
+@@ -36 +35,0 @@ enum Kind {
+-

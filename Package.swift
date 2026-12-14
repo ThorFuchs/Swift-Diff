@@ -18,7 +18,8 @@ let package = Package(
         ),
         .testTarget(
             name: "SwiftDiffTests",
-            dependencies: ["SwiftDiff"]
+            dependencies: ["SwiftDiff"],
+            resources: [.copy("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]

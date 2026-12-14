@@ -1,0 +1,37 @@
+    func load() {
+    let name: String
+    var count = 0
+#if DEBUG
+    func load() {
+#if DEBUG
+extension Item: Sendable {}
+        try await save()
+#if DEBUG
+#if DEBUG
+#endif
+    let name: String
+    }
+    func load() {
+// MARK: - Helpers
+    case one, two
+#endif
+        try await save()
+        try await save()
+    init() {}
+}
+    func load() {
+    let name: String
+    func load() {
+    }
+}
+    let name: String
+enum Kind {
+    var count = 0
+// MARK: - Helpers
+    var count = 0
+    func load() {
+    case one, two
+import Foundation
+        try await save()
+        return nil
+    case one, two

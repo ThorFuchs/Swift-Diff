@@ -1,0 +1,12 @@
+diff --git a/old b/new
+index bd3e004..8104bb1 100644
+--- a/old
++++ b/new
+@@ -3 +2,0 @@
+-    init() {}
+@@ -29,0 +29 @@ extension Item: Sendable {}
++#endif
+@@ -37 +36,0 @@ extension Item: Sendable {}
+-#endif
+@@ -42 +40,0 @@ extension Item: Sendable {}
+-        print(value)

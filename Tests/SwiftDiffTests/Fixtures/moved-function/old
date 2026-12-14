@@ -1,0 +1,13 @@
+struct S {
+    func one() {
+        print(1)
+    }
+
+    func two() {
+        print(2)
+    }
+
+    func three() {
+        print(3)
+    }
+}

@@ -1,0 +1,15 @@
+#if DEBUG
+    init() {}
+}
+    case one, two
+        guard let value else { return }
+    init() {}
+    let name: String
+    }
+}
+    func load() {
+#if DEBUG
+        return nil
+#endif
+import Foundation
+}

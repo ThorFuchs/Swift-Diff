@@ -1,0 +1,37 @@
+    var count = 0
+import Foundation
+    let name: String
+    var count = 0
+    let name: String
+        try await save()
+    @MainActor
+        try await save()
+    func load() {
+    }
+enum Kind {
+        guard let value else { return }
+        try await save()
+    @MainActor
+    func load() {
+    @MainActor
+// MARK: - Helpers
+    @MainActor
+        guard let value else { return }
+        try await save()
+        return nil
+    }
+        guard let value else { return }
+    }
+#if DEBUG
+    var count = 0
+    }
+
+    let name: String
+    var count = 0
+    case one, two
+    case one, two
+    }
+extension Item: Sendable {}
+struct Item {
+        guard let value else { return }
+    @MainActor

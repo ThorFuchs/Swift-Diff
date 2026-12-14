@@ -1,0 +1,52 @@
+    }
+    @MainActor
+    init() {}
+    @MainActor
+        print(value)
+    init() {}
+extension Item: Sendable {}
+import Foundation
+    init() {}
+    func load() {
+        print(value)
+
+extension Item: Sendable {}
+#endif
+        return nil
+// MARK: - Helpers
+        count += 1
+extension Item: Sendable {}
+struct Item {
+        guard let value else { return }
+#if DEBUG
+    @MainActor
+import Foundation
+    let name: String
+enum Kind {
+extension Item: Sendable {}
+    var count = 0
+extension Item: Sendable {}
+    }
+    @MainActor
+    let name: String
+    func load() {
+    @MainActor
+}
+        try await save()
+    var count = 0
+#endif
+        print(value)
+    }
+    }
+#if DEBUG
+        print(value)
+import Foundation
+        count += 1
+    func load() {
+
+        guard let value else { return }
+    var count = 0
+extension Item: Sendable {}
+        guard let value else { return }
+    let name: String
+}

@@ -1,0 +1,11 @@
+func a() {
+    work()
+}
+
+func b() {
+    more()
+}
+
+func c() {
+    rest()
+}

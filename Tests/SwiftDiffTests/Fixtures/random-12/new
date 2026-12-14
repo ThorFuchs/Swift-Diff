@@ -1,0 +1,26 @@
+        return nil
+        print(value)
+    func load() {
+    case one, two
+import Foundation
+enum Kind {
+        try await save()
+    case one, two
+    init() {}
+#if DEBUG
+    let name: String
+        try await save()
+    var count = 0
+extension Item: Sendable {}
+import Foundation
+    var count = 0
+struct Item {
+        try await save()
+        return nil
+    var count = 0
+import Foundation
+    }
+extension Item: Sendable {}
+    case one, two
+import Foundation
+    let name: String

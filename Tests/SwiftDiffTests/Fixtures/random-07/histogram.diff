@@ -1,0 +1,6 @@
+diff --git a/old b/new
+index 603a3e4..6e09f70 100644
+--- a/old
++++ b/new
+@@ -21 +20,0 @@ enum Kind {
+-        return nil

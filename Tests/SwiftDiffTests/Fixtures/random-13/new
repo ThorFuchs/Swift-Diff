@@ -1,0 +1,12 @@
+enum Kind {
+    init() {}
+    let name: String
+enum Kind {
+        count += 1
+        return nil
+    }
+struct Item {
+}
+        guard let value else { return }
+enum Kind {
+        print(value)

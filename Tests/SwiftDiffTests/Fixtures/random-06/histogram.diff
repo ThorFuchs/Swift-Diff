@@ -1,0 +1,14 @@
+diff --git a/old b/new
+index 8481ac4..e33d2a4 100644
+--- a/old
++++ b/new
+@@ -3 +2,0 @@
+-        try await save()
+@@ -14,0 +14,3 @@
++    }
++extension Item: Sendable {}
++extension Item: Sendable {}
+@@ -22,3 +23,0 @@ extension Item: Sendable {}
+-    }
+-extension Item: Sendable {}
+-extension Item: Sendable {}
