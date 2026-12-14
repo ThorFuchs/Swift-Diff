@@ -63,7 +63,10 @@ The default algorithm is Histogram, as in `git diff --histogram`: it anchors
 on rare lines and gives diffs that are easier to read. `DiffOptions(algorithm:
 .myers)` finds the fewest changed lines instead, as `git diff --minimal`
 does. Lines compare by their exact bytes and line endings, like Git, and
-changes are placed where Git places them.
+changes are placed where Git places them, including Git's indentation
+heuristic (`DiffOptions(indentHeuristic: false)` turns it off).
+`DiffOptions(ignoredWhitespace:)` ignores white space like Git's `-w`, `-b`,
+`--ignore-space-at-eol` and `--ignore-cr-at-eol`.
 
 ## Patches
 

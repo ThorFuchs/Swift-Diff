@@ -45,6 +45,16 @@ for directory in Tests/SwiftDiffTests/Fixtures/*/; do
         [ ! -e "$work/tree/old" ] || fail "$name -U$context: old file left after the rename"
     done
 done
+for directory in Tests/SwiftDiffTests/WhitespaceFixtures/*/; do
+    name=$(basename "$directory")
+    for check in "ignore-all-space.diff:-w" "ignore-space-change.diff:-b" "ignore-space-at-eol.diff:--ignore-space-at-eol" "ignore-cr-at-eol.diff:--ignore-cr-at-eol"; do
+        file=${check%%:*}
+        flag=${check#*:}
+        sed -n '/^--- /,$p' "$directory/$file" > "$work/expected"
+        (cd "$directory" && "$tool" "$flag" old new) > "$work/actual" || true
+        cmp -s "$work/expected" "$work/actual" || fail "$name $flag: output differs from Git"
+    done
+done
 merges=0
 for directory in Tests/SwiftDiffTests/MergeFixtures/*/; do
     name=$(basename "$directory")

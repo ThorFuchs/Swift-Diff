@@ -27,6 +27,9 @@ including Git's indentation heuristic, which places ambiguous changes where
 their edges fit the code's indentation; ``DiffOptions/indentHeuristic``
 turns it off, like `--no-indent-heuristic`. The package's tests compare
 both with Git's output for a set of fixtures.
+``DiffOptions/ignoredWhitespace`` makes lines that differ only in white
+space count as equal, with the same choices as Git, from
+``IgnoredWhitespace/carriageReturnAtEndOfLine`` to ``IgnoredWhitespace/all``.
 
 ### Patches
 
@@ -65,6 +68,7 @@ line endings and a missing final newline.
 - ``TextDiff``
 - ``DiffOptions``
 - ``DiffAlgorithm``
+- ``IgnoredWhitespace``
 - ``DiffHunk``
 - ``LineChange``
 

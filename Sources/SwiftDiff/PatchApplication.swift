@@ -7,12 +7,24 @@ public struct PatchOptions: Sendable, Hashable {
     /// line, like `git apply`; GNU `patch` allows 2.
     public var fuzz: Int
 
+    /// Which white space differences the patch's old lines may have from
+    /// the text's lines and still match. The default is
+    /// ``IgnoredWhitespace/none``; ``IgnoredWhitespace/changes`` works like
+    /// `git apply --ignore-whitespace`, for example to apply a patch made
+    /// with `git diff -b`. The lines the patch adds keep their own white
+    /// space.
+    public var ignoredWhitespace: IgnoredWhitespace
+
     /// Creates options.
     ///
-    /// - Parameter fuzz: The number of context lines a hunk may ignore at
-    ///   each end; negative values count as 0.
-    public init(fuzz: Int = 0) {
+    /// - Parameters:
+    ///   - fuzz: The number of context lines a hunk may ignore at each end;
+    ///     negative values count as 0.
+    ///   - ignoredWhitespace: Which white space differences lines may have
+    ///     and still match.
+    public init(fuzz: Int = 0, ignoredWhitespace: IgnoredWhitespace = .none) {
         self.fuzz = max(0, fuzz)
+        self.ignoredWhitespace = ignoredWhitespace
     }
 }
 
@@ -85,6 +97,7 @@ extension FilePatch {
     public func apply(to text: String, options: PatchOptions = PatchOptions()) throws -> PatchResult {
         guard !isBinary else { throw PatchError.binaryPatch }
         let source = Self.lines(of: text)
+        let sourceKeys = source.map { LineTable.key($0, ignoring: options.ignoredWhitespace) }
         var output: [UInt8] = []
         output.reserveCapacity(text.utf8.count)
         var cursor = 0
@@ -92,7 +105,9 @@ extension FilePatch {
         var placements: [HunkPlacement] = []
 
         for (hunkIndex, hunk) in hunks.enumerated() {
-            let lines = hunk.lines.map { (kind: $0.kind, bytes: $0.bytes) }
+            let lines = hunk.lines.map { line in
+                (kind: line.kind, bytes: line.bytes, key: LineTable.key(line.bytes, ignoring: options.ignoredWhitespace))
+            }
             let leading = lines.prefix { $0.kind == .context }.count
             var trailing = 0
             while trailing < lines.count - leading && lines[lines.count - 1 - trailing].kind == .context {
@@ -109,13 +124,13 @@ extension FilePatch {
                 let dropLeading = min(fuzz, leading)
                 let dropTrailing = min(fuzz, trailing)
                 let body = lines[dropLeading..<(lines.count - dropTrailing)]
-                let preimage = body.filter { $0.kind != .inserted }.map(\.bytes)
+                let preimage = body.filter { $0.kind != .inserted }.map(\.key)
                 let last = source.count - preimage.count
                 guard last >= cursor else { continue }
                 let expected = hunk.oldLines.lowerBound + dropLeading + drift
                 func matches(at position: Int) -> Bool {
                     guard position >= cursor && position <= last else { return false }
-                    for (offset, line) in preimage.enumerated() where source[position + offset] != line {
+                    for (offset, line) in preimage.enumerated() where sourceKeys[position + offset] != line {
                         return false
                     }
                     return true
@@ -143,12 +158,22 @@ extension FilePatch {
                 }
                 if let found {
                     let offset = found - (hunk.oldLines.lowerBound + dropLeading)
-                    placement = (
-                        found,
-                        preimage.count,
-                        body.filter { $0.kind != .deleted }.map(\.bytes),
-                        HunkPlacement(offset: offset, fuzz: fuzz)
-                    )
+                    // Context lines keep the text's own lines, which may
+                    // differ from the patch's in ignored white space.
+                    var postimage: [[UInt8]] = []
+                    var position = found
+                    for line in body {
+                        switch line.kind {
+                        case .context:
+                            postimage.append(source[position])
+                            position += 1
+                        case .deleted:
+                            position += 1
+                        case .inserted:
+                            postimage.append(line.bytes)
+                        }
+                    }
+                    placement = (found, preimage.count, postimage, HunkPlacement(offset: offset, fuzz: fuzz))
                     break
                 }
             }

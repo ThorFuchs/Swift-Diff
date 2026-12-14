@@ -13,6 +13,28 @@ public enum DiffAlgorithm: Sendable, Hashable, CaseIterable {
     case myers
 }
 
+/// Which white space differences lines may have and still count as equal.
+///
+/// Each case also ignores what the ones before it ignore. Lines that differ
+/// only in a final newline count as equal with every case but ``none``, as
+/// in Git.
+public enum IgnoredWhitespace: Sendable, Hashable, CaseIterable {
+    /// Lines must be equal byte for byte. The default.
+    case none
+    /// A carriage return before the line feed is ignored, as
+    /// `git diff --ignore-cr-at-eol` does.
+    case carriageReturnAtEndOfLine
+    /// White space at the end of a line is ignored, as
+    /// `git diff --ignore-space-at-eol` does.
+    case atEndOfLine
+    /// Changes in the amount of white space are ignored, as `git diff -b`
+    /// does: a run of white space matches any other run, and white space at
+    /// the end of a line is ignored.
+    case changes
+    /// All white space is ignored, as `git diff -w` does.
+    case all
+}
+
 /// Options for comparing two texts.
 public struct DiffOptions: Sendable, Hashable {
     /// The algorithm that finds the changed lines. The default is
@@ -33,6 +55,14 @@ public struct DiffOptions: Sendable, Hashable {
     /// at its first line rather than inside the block before it.
     public var indentHeuristic: Bool
 
+    /// Which white space differences lines may have and still count as
+    /// equal. The default is ``IgnoredWhitespace/none``.
+    ///
+    /// Ignored differences don't make a line changed, but the lines keep
+    /// their text: unified diffs show context lines as they are in the new
+    /// text, as Git does.
+    public var ignoredWhitespace: IgnoredWhitespace
+
     /// Creates options.
     ///
     /// - Parameters:
@@ -41,10 +71,18 @@ public struct DiffOptions: Sendable, Hashable {
     ///     negative values count as 0.
     ///   - indentHeuristic: Whether ambiguous changes are placed by
     ///     indentation, like Git's default.
-    public init(algorithm: DiffAlgorithm = .histogram, contextLines: Int = 3, indentHeuristic: Bool = true) {
+    ///   - ignoredWhitespace: Which white space differences lines may have
+    ///     and still count as equal.
+    public init(
+        algorithm: DiffAlgorithm = .histogram,
+        contextLines: Int = 3,
+        indentHeuristic: Bool = true,
+        ignoredWhitespace: IgnoredWhitespace = .none
+    ) {
         self.algorithm = algorithm
         self.contextLines = max(0, contextLines)
         self.indentHeuristic = indentHeuristic
+        self.ignoredWhitespace = ignoredWhitespace
     }
 }
 
@@ -103,7 +141,7 @@ public struct TextDiff: Sendable, Hashable {
         self.old = old
         self.new = new
         self.options = options
-        let table = LineTable(old: old, new: new)
+        let table = LineTable(old: old, new: new, ignoredWhitespace: options.ignoredWhitespace)
         var oldChanged = [Bool](repeating: false, count: table.old.count)
         var newChanged = [Bool](repeating: false, count: table.new.count)
         switch options.algorithm {
