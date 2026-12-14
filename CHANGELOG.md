@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - **Indentation heuristic.** Changes that could sit in several places now go
   where Git's default `--indent-heuristic` puts them, so `TextDiff` and
