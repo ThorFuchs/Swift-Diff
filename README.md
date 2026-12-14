@@ -6,8 +6,9 @@ macOS, iOS and Linux.
 
 > **Status:** early. Line diffs match `git diff --histogram`, patches in the
 > unified format can be written, read and applied, three-way merges match
-> `git merge-file`, and the `swift-diff` tool does all three. Highlighted
-> diffs and editor views follow the
+> `git merge-file`, and the `swift-diff` tool does all three.
+> `SwiftDiffHighlight` shows diffs with syntax highlighting, as rows for a
+> view or as HTML. Editor views follow the
 > [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
 
 Swift-Diff works in UTF-16 offsets and `NSRange`s, like
@@ -15,17 +16,18 @@ Swift-Diff works in UTF-16 offsets and `NSRange`s, like
 [Swift-LSP](https://github.com/ThorFuchs/Swift-LSP), so a diff lines up with
 highlighted text and editor selections without conversion.
 
-## Planned products
+## Products
 
 | Product | Contents | Platforms |
 | --- | --- | --- |
 | `SwiftDiff` | Line diffs (Histogram by default, Myers), hunks, word and character refinement, unified format, patches, three-way merge | macOS 15, iOS 18, Linux |
-| `swift-diff` | Command-line tool: diff, apply, merge, later HTML output | macOS, Linux |
+| `swift-diff` | Command-line tool: diff, apply, merge, HTML output | macOS, Linux |
 | `SwiftDiffHighlight` | Diffs highlighted by Swift-Highlight, HTML output | macOS 15, iOS 18, Linux |
 | `SwiftDiffEditor` | Side-by-side and inline diff views, change bars in the editor gutter | macOS 27, iOS 27 |
 
-`SwiftDiff` and `swift-diff` exist so far; each product arrives in the phase
-that fills it.
+`SwiftDiff`, `SwiftDiffHighlight` and `swift-diff` exist so far;
+`SwiftDiffEditor` arrives in the phase that fills it. `SwiftDiff` has no
+dependencies; `SwiftDiffHighlight` uses Swift-Highlight.
 
 ## Installation
 
@@ -36,6 +38,8 @@ dependencies: [
 targets: [
     .target(name: "YourTarget", dependencies: [
         .product(name: "SwiftDiff", package: "Swift-Diff"),
+        // For syntax-highlighted diffs and HTML:
+        .product(name: "SwiftDiffHighlight", package: "Swift-Diff"),
     ])
 ]
 ```
@@ -138,6 +142,36 @@ of only punctuation, join. `MergeOptions(style: .diff3)` also shows the base
 lines, `.zealousDiff3` without lines both sides share. The result is byte
 for byte what `git merge-file --diff-algorithm=histogram` writes.
 
+## Highlighted diffs
+
+`SwiftDiffHighlight` highlights the old and the new text separately with
+[Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight), so the
+grammar always sees whole files, then maps tokens and changed words onto the
+rows of a unified or side-by-side view.
+
+```swift
+import SwiftDiff
+import SwiftDiffHighlight
+
+let diff = HighlightedDiff(diff: TextDiff(old: old, new: new), language: "swift")
+for row in diff.rows(layout: .sideBySide) {
+    // row.kind: .hunkHeader, .context, .deleted, .inserted or .modified
+    // row.old / row.new: the line's text, tokens, changed words and
+    // role (.deletion or .addition), with ranges relative to the line
+}
+
+let renderer = HTMLDiffRenderer()
+let table = try renderer.render(diff, layout: .unified)   // a <table>
+let css = try HTMLDiffRenderer.stylesheet(palette: .githubLight)
+let page = try renderer.document(diff, layout: .sideBySide, title: "Sources/App.swift")
+```
+
+The HTML escapes code and uses the same `hljs-` scope classes and role
+classes as Swift-Highlight's `HTMLHighlightRenderer`. Line numbers and `+`
+and `-` markers are drawn by CSS, so copying a diff copies only the code.
+Line and word backgrounds come from the palette's `addition` and `deletion`
+styles, so every Swift-Highlight palette styles diffs too.
+
 ## Command-line tool
 
 ```sh
@@ -147,11 +181,13 @@ swift run swift-diff apply changes.patch      # apply to the files it names, lik
 swift run swift-diff apply --check --fuzz 2 -p 1 --directory repo < changes.patch
 swift run swift-diff merge mine.txt base.txt theirs.txt   # like git merge-file; exit status = conflicts
 swift run swift-diff merge -p --diff3 -L mine -L base -L theirs mine.txt base.txt theirs.txt
+swift run swift-diff --html --side-by-side old.swift new.swift > diff.html   # highlighted page
 ```
 
 `swift-diff apply` changes nothing unless every hunk of every file applies.
 It creates, deletes and renames files; file modes and binary patches aren't
-supported yet. `swift-diff --help` lists all options.
+supported yet. `swift-diff --html` picks the language from the file extension;
+`--language` sets it. `swift-diff --help` lists all options.
 
 ## Testing against Git
 
@@ -163,7 +199,8 @@ Git prints, and that Git's patches read back unchanged and apply.
 `Tests/SwiftDiffTests/MergeFixtures` holds base, ours and theirs with
 `git merge-file`'s results in each style, written by
 `Tools/generate-merge-fixtures.py` (Git 2.44 or later). `Tools/check-tool.sh`
-runs the same checks with the `swift-diff` tool.
+runs the same checks with the `swift-diff` tool, and checks that its HTML
+has a row for every line Git marks.
 
 ## Requirements
 
