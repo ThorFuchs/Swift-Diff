@@ -92,7 +92,7 @@ public struct MergeOptions: Sendable, Hashable {
 /// Changes that only one side made, or that both made the same way, merge
 /// cleanly. Changes of both sides that overlap or touch become
 /// ``MergeConflict`` values, shown with conflict markers in ``text`` or
-/// resolved by ``text(resolving:)``. The result is byte for byte what
+/// resolved by `text(resolving:)`. The result is byte for byte what
 /// `git merge-file --diff-algorithm=histogram` writes, in each
 /// ``ConflictStyle``; the package's tests compare it with Git's output.
 public struct TextMerge: Sendable, Hashable {
