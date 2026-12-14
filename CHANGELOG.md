@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - **Unified diffs.** `TextDiff.unifiedDiff(oldName:newName:)` and
   `FilePatch(diff:oldName:newName:)` write the unified format byte for byte
