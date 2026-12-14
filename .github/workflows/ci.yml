@@ -47,9 +47,9 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
-      - run: swift build
-      - run: swift test
-      - run: swift build -c release
+      # All tests are platform-independent and run on Linux only. macOS
+      # builds the package, its tests and the Darwin branch of the tool.
+      - run: swift build --build-tests
       - name: Build for the iOS Simulator
         run: |
           xcodebuild -list
