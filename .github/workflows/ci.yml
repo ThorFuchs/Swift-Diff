@@ -47,9 +47,12 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
-      # All tests are platform-independent and run on Linux only. macOS
-      # builds the package, its tests and the Darwin branch of the tool.
+      # Platform-independent tests run on Linux only. macOS builds the
+      # package, its tests and the Darwin branch of the tool, and runs the
+      # editor tests, which need AppKit.
       - run: swift build --build-tests
+      - name: Editor tests
+        run: swift test --skip-build --filter SwiftDiffEditorTests
       - name: Build for the iOS Simulator
         run: |
           xcodebuild -list
