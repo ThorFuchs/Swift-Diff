@@ -27,7 +27,7 @@ public enum DiffLayout: Sendable, Hashable, CaseIterable {
 ///     print(row.kind, row.old?.index as Any, row.new?.index as Any)
 /// }
 /// ```
-public struct HighlightedDiff: Sendable {
+public struct HighlightedDiff: Sendable, Hashable {
     /// The diff.
     public let diff: TextDiff
 

@@ -8,10 +8,11 @@ let package = Package(
     products: [
         .library(name: "SwiftDiff", targets: ["SwiftDiff"]),
         .library(name: "SwiftDiffHighlight", targets: ["SwiftDiffHighlight"]),
+        .library(name: "SwiftDiffEditor", targets: ["SwiftDiffEditor"]),
         .executable(name: "swift-diff", targets: ["SwiftDiffTool"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.6.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Highlight.git", from: "1.8.0"),
     ],
     targets: [
         .target(
@@ -27,6 +28,20 @@ let package = Package(
                 "SwiftDiff",
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
                 .product(name: "SwiftHighlightHTML", package: "Swift-Highlight"),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+            ]
+        ),
+        .target(
+            name: "SwiftDiffEditor",
+            dependencies: [
+                "SwiftDiff",
+                "SwiftDiffHighlight",
+                .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+                .product(name: "SwiftHighlightApple", package: "Swift-Highlight"),
+                .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ExistentialAny"),
@@ -51,6 +66,17 @@ let package = Package(
                 "SwiftDiff",
                 "SwiftDiffHighlight",
                 .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+            ]
+        ),
+        .testTarget(
+            name: "SwiftDiffEditorTests",
+            dependencies: [
+                "SwiftDiff",
+                "SwiftDiffHighlight",
+                "SwiftDiffEditor",
+                .product(name: "SwiftHighlight", package: "Swift-Highlight"),
+                .product(name: "SwiftHighlightApple", package: "Swift-Highlight"),
+                .product(name: "SwiftHighlightEditor", package: "Swift-Highlight"),
             ]
         ),
         .testTarget(

@@ -63,9 +63,11 @@ jobs:
           sys.exit("No package scheme in " + ", ".join(schemes))
           ')
           xcodebuild -scheme "$SCHEME" -destination 'generic/platform=iOS Simulator' build
-          if xcodebuild -list -json | python3 -c 'import json, sys; sys.exit("SwiftDiffHighlight" not in json.load(sys.stdin)["workspace"]["schemes"])'; then
-            xcodebuild -scheme SwiftDiffHighlight -destination 'generic/platform=iOS Simulator' build
-          fi
+          for product in SwiftDiffHighlight SwiftDiffEditor; do
+            if xcodebuild -list -json | python3 -c 'import json, sys; sys.exit(sys.argv[1] not in json.load(sys.stdin)["workspace"]["schemes"])' "$product"; then
+              xcodebuild -scheme "$product" -destination 'generic/platform=iOS Simulator' build
+            fi
+          done
   thread-sanitizer:
     name: Thread Sanitizer (Swift 6.4)
     runs-on: ubuntu-24.04
