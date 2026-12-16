@@ -8,7 +8,8 @@ macOS, iOS and Linux.
 > unified format can be written, read and applied, three-way merges match
 > `git merge-file`, and the `swift-diff` tool does all three.
 > `SwiftDiffHighlight` shows diffs with syntax highlighting, as rows for a
-> view or as HTML. Editor views follow the
+> view or as HTML, and `SwiftDiffEditor` in code editors, with change bars
+> for edited text. CodeDocs integration follows the
 > [plan](https://github.com/ThorFuchs/Swift-Diff/issues/1).
 
 Swift-Diff works in UTF-16 offsets and `NSRange`s, like
@@ -25,9 +26,8 @@ highlighted text and editor selections without conversion.
 | `SwiftDiffHighlight` | Diffs highlighted by Swift-Highlight, HTML output | macOS 15, iOS 18, Linux |
 | `SwiftDiffEditor` | Side-by-side and inline diff views, change bars in the editor gutter | macOS 27, iOS 27 |
 
-`SwiftDiff`, `SwiftDiffHighlight` and `swift-diff` exist so far;
-`SwiftDiffEditor` arrives in the phase that fills it. `SwiftDiff` has no
-dependencies; `SwiftDiffHighlight` uses Swift-Highlight.
+`SwiftDiff` has no dependencies; `SwiftDiffHighlight` and
+`SwiftDiffEditor` use Swift-Highlight.
 
 ## Installation
 
@@ -40,6 +40,8 @@ targets: [
         .product(name: "SwiftDiff", package: "Swift-Diff"),
         // For syntax-highlighted diffs and HTML:
         .product(name: "SwiftDiffHighlight", package: "Swift-Diff"),
+        // For diff views and change bars in the editor (macOS 27, iOS 27):
+        .product(name: "SwiftDiffEditor", package: "Swift-Diff"),
     ])
 ]
 ```
@@ -171,6 +173,34 @@ classes as Swift-Highlight's `HTMLHighlightRenderer`. Line numbers and `+`
 and `-` markers are drawn by CSS, so copying a diff copies only the code.
 Line and word backgrounds come from the palette's `addition` and `deletion`
 styles, so every Swift-Highlight palette styles diffs too.
+
+## Editor views and change bars
+
+`SwiftDiffEditor` shows diffs in
+[Swift-Highlight](https://github.com/ThorFuchs/Swift-Highlight)'s code
+editor on macOS 27 and iOS 27. Each side keeps the tokens of its own file;
+side by side, filler lines keep both sides level and the editors scroll
+together.
+
+```swift
+import SwiftDiffEditor
+
+// SwiftUI
+DiffView(HighlightedDiff(diff: TextDiff(old: old, new: new), language: "swift"), layout: .sideBySide)
+
+// AppKit or UIKit
+let view = DiffEditorView(frame: frame)
+view.diff = HighlightedDiff(diff: TextDiff(old: old, new: new), language: "swift")
+view.diffLayout = .unified
+
+// Change bars in an editable editor, against the saved text
+let bars = ChangeBarController(textView: editor.textView, baseText: savedText)
+bars.selectNextChange()
+if let change = bars.change(atLine: 12) { bars.revert(change) }   // undoable
+```
+
+`DiffPresentation` (in `SwiftDiffHighlight`) builds the panes these views
+show, so other views can use them too.
 
 ## Command-line tool
 

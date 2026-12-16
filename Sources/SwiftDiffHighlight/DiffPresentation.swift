@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-public import Foundation
+import Foundation
 public import SwiftHighlight
 
 /// The text, line labels and decorations of one pane of a diff view.

@@ -14,6 +14,21 @@
   `modified` or `deleted`, with lines on both sides), for change bars.
   `change(atLine:)` finds the change at a line, and `reverting(_:)` returns
   the range and text that undo one change.
+- **Editor views.** The new `SwiftDiffEditor` product (macOS 27, iOS 27)
+  shows diffs in Swift-Highlight's code editor (1.8.0 or later).
+  `DiffEditorView` puts old and new side by side, scrolling together, or
+  in one column, read-only, each side highlighted by its own file;
+  `selectNextChange` and `selectPreviousChange` move between changes. On
+  iOS, a compact width shows one column. `DiffView` wraps it for SwiftUI.
+  `HighlightTheme.addingDiffStyles()` gives changed words their
+  backgrounds.
+- **Change bars.** `ChangeBarController` shows what an editable
+  `CodeTextView` changed against a base text: green bars for added lines,
+  amber for modified ones and a red wedge where lines were deleted,
+  updated shortly after each edit. It selects the next or previous change
+  and reverts a change through the text view, so Undo brings it back.
+  `CodeLineDecorations.setChangeBars(_:)` maps `TextChange` values to
+  decorations for other views.
 
 ## 0.3.0
 
