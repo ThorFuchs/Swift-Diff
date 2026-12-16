@@ -23,6 +23,11 @@ for row in highlighted.rows(layout: .sideBySide) where row.kind == .modified {
 }
 ```
 
+``DiffPresentation`` lays the rows out as ``DiffPane`` values for code
+views: plain texts with filler lines, gutter labels, diff markers, and the
+tokens and changed words as semantic highlights, so an editor shows each
+side highlighted by its own grammar.
+
 ``HTMLDiffRenderer`` renders the rows as an HTML table, with code escaped and
 highlighted like Swift-Highlight's `HTMLHighlightRenderer`, and writes CSS
 that takes line and word backgrounds from a palette's `addition` and
@@ -45,6 +50,12 @@ let css = try HTMLDiffRenderer.stylesheet(palette: .githubLight)
 - ``DiffLayout``
 - ``DiffRow``
 - ``DiffRowLine``
+
+### Panes for code views
+
+- ``DiffPresentation``
+- ``DiffPane``
+- ``DiffPaneLine``
 
 ### HTML
 
