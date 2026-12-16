@@ -9,6 +9,11 @@
   changed words as `SemanticHighlight`s. `DiffPaneLine` maps each pane
   line back to the old and new text; `changeStarts` and `hunkStarts`
   serve next and previous change commands.
+- **Changes against a base.** `TextDiff.changes` lists the regions where
+  the new text differs from the old one as `TextChange` values (`added`,
+  `modified` or `deleted`, with lines on both sides), for change bars.
+  `change(atLine:)` finds the change at a line, and `reverting(_:)` returns
+  the range and text that undo one change.
 
 ## 0.3.0
 

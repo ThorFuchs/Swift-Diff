@@ -31,6 +31,10 @@ both with Git's output for a set of fixtures.
 space count as equal, with the same choices as Git, from
 ``IgnoredWhitespace/carriageReturnAtEndOfLine`` to ``IgnoredWhitespace/all``.
 
+### Changes against a base
+
+- ``TextChange``
+
 ### Inline differences
 
 ``TextDiff/inlineDiffs(granularity:)`` compares the words or characters of
@@ -78,6 +82,10 @@ line endings and a missing final newline.
 - ``IgnoredWhitespace``
 - ``DiffHunk``
 - ``LineChange``
+
+### Changes against a base
+
+- ``TextChange``
 
 ### Inline differences
 
