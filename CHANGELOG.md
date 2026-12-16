@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - **Panes for code views.** `DiffPresentation.sideBySide(_:)` and
   `unified(_:)` lay a `HighlightedDiff` out as `DiffPane` values: a plain
