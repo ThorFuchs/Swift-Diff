@@ -140,13 +140,16 @@ struct DiffEditorScenarios {
 
         // Typing updates the bars after the delay.
         bars.delay = .milliseconds(10)
-        let deleted = NSRange(location: 0, length: 2)
-        if textView.shouldChangeText(in: deleted, replacementString: "") {
-            textView.replaceCharacters(in: deleted, with: "")
-            textView.didChangeText()
-        }
+        var edits = 0
+        let observation = textView.addEditObserver { _, _ in edits += 1 }
+        defer { observation.cancel() }
+        textView.insertText("", replacementRange: NSRange(location: 0, length: 2))
         #expect(textView.string == "B\nc\nd\n")
-        try await Task.sleep(for: .milliseconds(200))
+        #expect(edits == 1)
+        let deadline = ContinuousClock.now + .seconds(5)
+        while textView.lineDecorations.diffMarkers[4] != nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
         // "a" and "b" became "B"; "d" is new.
         #expect(textView.lineDecorations.diffMarkers == [1: .changed, 3: .added])
         #expect(textView.lineDecorations.deletions.isEmpty)
