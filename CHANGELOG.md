@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Panes for code views.** `DiffPresentation.sideBySide(_:)` and
+  `unified(_:)` lay a `HighlightedDiff` out as `DiffPane` values: a plain
+  text per pane with filler lines so both sides line up, gutter labels
+  (old and new numbers in a unified pane), diff markers, and tokens and
+  changed words as `SemanticHighlight`s. `DiffPaneLine` maps each pane
+  line back to the old and new text; `changeStarts` and `hunkStarts`
+  serve next and previous change commands.
+
 ## 0.3.0
 
 - **Indentation heuristic.** Changes that could sit in several places now go
