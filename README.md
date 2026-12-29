@@ -1,7 +1,7 @@
 # Swift-Diff
 
 Compare texts in Swift and show the differences. Built for
-[CodeDocs](https://github.com/ThorFuchs/CodeDocs), usable by any app on
+CodeDocs, usable by any app on
 macOS, iOS and Linux.
 
 > **Status:** early. Line diffs match `git diff --histogram`, patches in the
